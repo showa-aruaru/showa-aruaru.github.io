@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>番付｜昭和あるあるゲーム</title>
+<meta name="description" content="昭和あるあるゲームの点数ランキング。横綱から前頭まで上位10人。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#c43522;color:#2a1a14;font:18px/1.7 "DotGothic16","Hiragino Sans","Yu Gothic",sans-serif;padding:24px max(4vw,12px) 44px}
+main{max-width:1080px;margin:auto;background:#fffaf0;border:6px solid #2a1a14;padding:24px clamp(16px,4vw,40px) 30px}
+h1{margin:0;text-align:center;font-size:clamp(40px,9vw,64px);line-height:1.1;font-weight:400;letter-spacing:.2em;text-indent:.2em}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 44px;margin-top:22px}
+h2{font-size:26px;font-weight:400;margin:0 0 6px;border-bottom:4px double #c43522;padding-bottom:6px}
+p{margin:8px 0}.n{margin-top:26px;font-size:16px}a{color:#1d5a86}.go{display:inline-block;margin-top:14px;background:#c43522;color:#fff;text-decoration:none;padding:10px 22px;border-bottom:5px solid #7d1e10}
+</style></head><body><main><h1>番付</h1>
+<div class="g">
+<section><h2>裏地は龍</h2><div data-g="裏地は龍">読みこみ中…</div><a class="go" href="../ryu/">挑戦する</a></section>
+<section><h2>嗚呼！憧れの短ラン</h2><div data-g="嗚呼！憧れの短ラン">読みこみ中…</div><a class="go" href="../tanran/">挑戦する</a></section>
+<section><h2>まだおるん？</h2><div data-g="まだおるん？">読みこみ中…</div><a class="go" href="../madaorun/">挑戦する</a></section>
+<section><h2>あと一回だけやん！</h2><div data-g="あと一回だけやん！">読みこみ中…</div><a class="go" href="../izuwari/">挑戦する</a></section>
+</div>
+<div class="n"><p>裏地は龍：仕立て上がり、残り時間、裏ボタン、出前で加点。捕まると減点。</p><p>短ラン：ツッパリ度、友情、学力、結末で加点。警戒は減点。</p><p>まだおるん？、あと一回だけやん！：居座った時間（分）。追い出されると半分。</p><p>名前は集めていません。決まった言葉から選んだ通り名だけがのります。同じ通り名は、いちばん高い点数をのせます。</p><p><a href="../">ゲームの入口へもどる</a></p></div>
+</main><script src="../kiroku.js"></script><script src="../banzuke.js"></script>
+<script>BZ.load().then(t=>document.querySelectorAll('[data-g]').forEach(e=>BZ.draw(e,e.dataset.g,t[e.dataset.g],'',t.err)))</script>
+</body></html>

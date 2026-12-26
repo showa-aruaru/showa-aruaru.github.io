@@ -4,6 +4,7 @@
 <meta property="og:description" content="おばちゃんの圧をかわして、友達の家に19時まで粘れるか？">
 <meta property="og:image" content="https://showa-aruaru.github.io/izuwari.png">
 <script src="../kiroku.js"></script>
+<script src="../banzuke.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#242039;color:#fff0cb;font:bold 16px system-ui}main{width:min(96%,570px);margin:12px auto;padding:0 8px}header,section,footer,button{display:flex;align-items:center;justify-content:space-between}header,footer{font-size:12px;color:#ffcd84}h1{font-size:clamp(26px,7vw,36px);margin:2px 0 8px;text-shadow:3px 3px #ba4539}canvas{width:100%;image-rendering:pixelated;display:block;border:3px solid #100f21}section{padding:9px 0;font-size:13px}time{font: bold 25px monospace;color:#ffda69}meter{width:100%;height:15px}article{background:#403957;border:2px solid #8d7996;border-radius:8px;padding:10px 13px;min-height:106px;line-height:1.55}small{color:#8ee4c7;display:block;font-size:13px}button{font:inherit;font-size:15px;background:#ffedc0;color:#31233c;width:100%;border:none;border-radius:7px;box-shadow:0 4px #b67850;margin:10px 0;padding:12px;cursor:pointer;text-align:left}button:active{transform:translateY(3px)}button:hover{background:#ffcf65}b{font-size:12px;color:#914135;white-space:nowrap}footer button{width:auto;background:#514762;color:white;box-shadow:none;font-size:13px}#tip{font-size:12px;color:#c1bad8}
 </style><main><header>昭和の放課後　◆　たっちゃんち<span id=best></span></header><h1>あと一回だけやん！</h1>
@@ -11,7 +12,7 @@
 <article></article><div id=acts></div><footer><span id=trust></span><button id=leave>玄関へ → 記録確定</button></footer><div id=tip>圧が100で強制帰宅、記録は半分。19時まで粘ってみよう！</div><p><a href="../" style="color:#ffcd84;font-size:13px">ゲームの入口</a></p></main>
 <script>
 const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),ink='#322339',wood='#984c38',cream='#ffdf9f'
-let t,p,h,n,deck,over,record=0
+let t,p,h,n,deck,over,record=0,ten=0
 try{record=+localStorage.izuwari||0}catch{}
 function box(x,y,w,l,k){c.fillStyle=k;c.fillRect(x,y,w,l)}
 function scene(){
@@ -54,9 +55,9 @@ function button(label,info,fn,disabled=false){let a=document.createElement('butt
 function draw(msg,end=''){
 scene();let m=1050+t;$('time').textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');$('#stay').textContent='滞在 ＋'+t+'分';$('#pressure').textContent=p;$('meter').value=p;$('#best').textContent='最高 '+record+'分';$('#trust').textContent='お手伝い '+h+' / 3 回';$('#leave').style.display=over?'none':'';$('#acts').replaceChildren()
 let e=deck[n%deck.length];$('article').innerHTML='<small>'+msg+'</small>'+(end||e[0])
-if(over){button('もう一回遊ぶ','▶',start);button('感想を書く','名前はいりません',()=>location.href='../kansou/?game=izuwari');return}
+if(over){button('もう一回遊ぶ','▶',start);button('番付にのる','通り名を選ぶだけ',()=>BZ.open('あと一回だけやん！',ten));button('感想を書く','名前はいりません',()=>location.href='../kansou/?game=izuwari');return}
 ;['15分・圧 大','10分・圧 中','5分・圧 ↓'].forEach((s,i)=>button(e[i+1],s,()=>play(i),i===2&&h>=3))}
-function finish(k){over=true;if(n)kazoeru({result:'あと一回だけやん！：'+['強制帰宅','自分から帰宅',h===3?'伝説の５皿目':'19時達成'][k]});let score=k===0?Math.floor(t/2):t;record=Math.max(record,score);try{localStorage.izuwari=record}catch{}
+function finish(k){over=true;if(n)kazoeru({result:'あと一回だけやん！：'+['強制帰宅','自分から帰宅',h===3?'伝説の５皿目':'19時達成'][k]});let score=k===0?Math.floor(t/2):t;ten=score;record=Math.max(record,score);try{localStorage.izuwari=record}catch{}
 draw('記録 '+score+'分　／　実際の滞在 ＋'+t+'分',[
 '「はよ帰りや！」靴がもう外に並べてある。強制帰宅で記録半分！',
 '「また明日な！」'+(t>=60?'絶妙な引き際。玄関で飴ちゃんをもらった。':'帰り道までカレーの匂いがついてきた。'),
