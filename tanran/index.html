@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#121328;color:#fff1cf;font:bold 16px monospace}main{width:min(960px,96%);margin:auto;padding:16px 0}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font:1000 clamp(21px,4vw,38px) serif;margin:0;letter-spacing:-1px;transform:skew(-8deg);text-shadow:3px 3px #ad3943;color:#ffdb64}small{font-size:13px;color:#aac2dd}nav{margin:14px 0 0;background:#272c49;padding:12px;border-top:3px solid #555d81}b{color:#ffda65}canvas{width:100%;display:block;image-rendering:pixelated}article{border:3px solid #ffeac2;background:#202440;padding:14px 18px;line-height:1.65;min-height:95px;box-shadow:inset 0 0 0 4px #111329}section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}button{font:inherit;background:#303758;color:inherit;border:2px solid #69769c;box-shadow:0 4px #090a18;padding:10px;cursor:pointer;border-radius:4px}button:hover,button:focus-visible{border-color:#ffda65;color:#ffda65;transform:translateY(-2px)}button small{display:block;margin-top:4px;font-weight:normal}.hot{background:#a33740;border-color:#ff9472}footer button,header button{font-size:13px;padding:6px 10px}footer{font-size:14px} @media(max-width:620px){section{grid-template-columns:1fr 1fr}body{font-size:14px}nav{font-size:12px}small{font-size:11px}}
 </style>
 <script src="../kiroku.js"></script>
-<script src="../banzuke.js"></script>
+<script src="../banzuke.js?2"></script>
 <main><header><h1>嗚呼！憧れの短ラン</h1><small>昭和六十年　大阪・夕日町</small><button id=sound>♪ 音 OFF</button></header>
 <nav id=h></nav><canvas width=480 height=155 id=c></canvas><article id=msg></article><section id=opts></section><footer><span id=wear></span><button onclick="if(confirm('記録を消して４月から始める？')){s=fresh();town()}">最初から</button><small id=save></small><a href="../" style="color:#aac2dd;font-size:13px">ゲームの入口</a></footer></main>
 <script>
@@ -93,8 +93,9 @@ function end(){
 if(!s.done){renderGame('８月31日　夜',s.log+'<br>明日は始業式。最後の買い物、忘れてへんか？ 警戒10以上やと先生に見つかるで。');btn('最後の試着','極東へ',()=>{p=s.e.slice();shop()});btn('校門をくぐる','この服で決める！',()=>{s.done=true;end()},true);return}
 let [u,l,h,d]=s.e,full=u&&l
 let [a,b]=s.r>=10&&u?['幻のデビュー','校門まであと３歩。ゴリ松先生のメジャーが伸びてきた。「山田、職員室や！」']:full&&h&&d&&s.f>=5?['俺たちの始業式','先輩が黙って親指を立てた。マサやんと肩を並べて歩く。去年までの俺に、この姿を見せたい。']:full&&s.f>=3?['青春の友情','「お前もそれ買うたんか！」マサやんとお揃い。二人で笑いながら校門をくぐった。']:full?['伝説のツッパリ','１年の廊下が静まり返った。「あれ、山田やんな？」 せや。俺や！']:s.j>=5?['ゲーセンの帝王','制服はそろわんかった。でもハイスコアには俺の名前が並んでる。']:s.a>=90?['まさかの優等生','小遣い目当てで勉強してたら学年トップや。']:u?['恋の勘違い','アケミちゃん「私、標準服が好きやねん」…今それ言う？']:['母ちゃんの勝利','「ほら、ちょうどええ大きさになったやろ」…ちょっとだけ背が伸びた夏やった。']
-if(!s.sent){s.sent=true;kazoeru({result:'嗚呼！憧れの短ラン：'+a})}
+let hatsu=!s.sent;if(!s.sent){s.sent=true;kazoeru({result:'嗚呼！憧れの短ラン：'+a})}
 let ten=Math.max(0,s.e.reduce((n,v,i)=>n+goods[i][v][2],0)*500+Math.min(30,s.f)*100+s.a*10+({'俺たちの始業式':3000,'青春の友情':2000,'伝説のツッパリ':2000,'ゲーセンの帝王':1500,'まさかの優等生':1500}[a]||0)-s.r*100)
-renderGame('終幕　◆ '+a,b+'<br>点数 <b>'+ten.toLocaleString()+'点</b>');btn('もう一度遊ぶ','４月から',()=>{s=fresh();town()},true);btn('番付にのる','通り名を選ぶだけ',()=>BZ.open('嗚呼！憧れの短ラン',ten));btn('感想を書く','名前はいりません',()=>location.href='../kansou/?game=tanran')}
+if(hatsu)BZ.auto('嗚呼！憧れの短ラン',ten)
+renderGame('終幕　◆ '+a,b+'<br>点数 <b>'+ten.toLocaleString()+'点</b>');btn('もう一度遊ぶ','４月から',()=>{s=fresh();town()},true);btn('番付を見る','記録は自動',()=>BZ.open('嗚呼！憧れの短ラン',ten));btn('感想を書く','名前はいりません',()=>location.href='../kansou/?game=tanran')}
 town()
 </script></main></html>

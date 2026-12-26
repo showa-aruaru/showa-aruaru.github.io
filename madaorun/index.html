@@ -100,14 +100,14 @@ h1{margin:0;font-size:clamp(38px,11vw,68px);line-height:1.05;font-weight:400;tex
   <div id="p-end" hidden>
     <div id="res"><h2></h2><p></p></div>
     <div class="two"><button class="big" id="again">もう一回</button><button class="sub" id="copy">結果をコピー</button></div>
-    <button class="sub lnk" id="bRank" style="width:100%">番付にのる（通り名を選ぶだけ）</button>
+    <button class="sub lnk" id="bRank" style="width:100%">番付を見る（記録は自動でのります）</button>
     <a class="sub lnk" href="../kansou/?game=madaorun">感想を書く（名前はいりません）</a>
   </div>
 </div>
 <a id="iri" href="../">ゲームの入口</a>
 </main>
 <script src="../kiroku.js"></script>
-<script src="../banzuke.js"></script>
+<script src="../banzuke.js?2"></script>
 <script>
 const $=i=>document.getElementById(i), R=Math.random, pick=a=>a[R()*a.length|0], clamp=v=>Math.max(0,Math.min(100,v));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -224,7 +224,7 @@ function finish(k){
  G.end=k;kazoeru({result:`まだおるん？：${t}（${ENDS[k][0]}）`});G.line=`『まだおるん？』居座り記録 ${dur(m)}「${t}」（${ENDS[k][0]}） https://showa-aruaru.github.io/madaorun/`;ask=null;say();
  $('res').children[0].textContent=`${dur(m)}　称号「${t}」`;
  $('res').children[1].textContent=`${ENDS[k][0]}。${ENDS[k][1]}${rec?'　自己新記録！':`　自己最高 ${dur(best)}`}`;
- $('bRank').onclick=()=>BZ.open('まだおるん？',m);$('copy').textContent='結果をコピー';show('end');showBest();
+ $('bRank').onclick=()=>BZ.open('まだおるん？',m);BZ.auto('まだおるん？',m);$('copy').textContent='結果をコピー';show('end');showBest();
  tune(k==='out'?[392,330,262,196]:k==='stay'?[523,659,784,1047,784,1047]:[523,494,440,392],160);
 }
 function showBest(){$('best').textContent=best?`自己最高 ${dur(best)}`:''}

@@ -99,7 +99,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0 0
 <dt>見つかったら</dt><dd>変形した服が増えるほど先生は遠くからでも気づく。捕まると説教で20分、隣町の連中に捕まると小銭を失う</dd>
 </dl>
 <div class="btns"><button class="go" id="bClose">閉じる</button><button class="sub" id="bRestart">最初からやり直す</button></div></div></div>
-<div id="end" hidden><div id="card"><h2 id="rk"></h2><p id="rt"></p><dl id="rs"></dl><div class="btns"><button class="go" id="bAgain">もう一度走る</button><button class="sub" id="bRank">番付にのる</button><a class="sub" href="../kansou/" style="background:#1b1824;color:#f6e9cc;text-decoration:none">感想を書く</a></div></div></div>
+<div id="end" hidden><div id="card"><h2 id="rk"></h2><p id="rt"></p><dl id="rs"></dl><div class="btns"><button class="go" id="bAgain">もう一度走る</button><button class="sub" id="bRank">番付を見る</button><a class="sub" href="../kansou/" style="background:#1b1824;color:#f6e9cc;text-decoration:none">感想を書く</a></div></div></div>
 </div>
 
 <style>
@@ -117,7 +117,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0 0
 <div><button data-k="act">話す</button><button data-k="glare" id="kG" class="off">めくる</button><button data-k="jump" class="wide">跳ぶ</button></div></div>
 </div>
 <script src="../kiroku.js"></script>
-<script src="../banzuke.js"></script>
+<script src="../banzuke.js?2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d');
@@ -475,7 +475,7 @@ function drawEnd(dt){
 function result(){
  const left=Math.max(0,Math.floor(CLOSE-G.min)),d=deform(),r=G.fin?(G.btn===3&&G.caught<=1?'伝説の一着':G.btn===3||left>=45?'一張羅':'仕立て上がり'):d>1?'仮縫い':d?'下だけ番長':'標準服';
  kazoeru({result:'裏地は龍：'+r});$('rk').textContent=r;$('rt').textContent=G.fin?{伝説の一着:'裏ボタンまでそろった、非の打ちどころのない仕上がり。',一張羅:'胸を張って校門をくぐれる一着。',仕立て上がり:'間に合った。裏ボタンを集め、早く仕立てれば格が上がる。'}[r]:'19時の閉店に間に合わなかった。出前は遠い行き先ほど駄賃が高い。';
- const ten=Math.max(0,(G.fin?5000+left*20:d*1000)+G.btn*1000+Math.min(10,G.del)*100-G.caught*300);$('bRank').onclick=()=>BZ.open('裏地は龍',ten);
+ const ten=Math.max(0,(G.fin?5000+left*20:d*1000)+G.btn*1000+Math.min(10,G.del)*100-G.caught*300);$('bRank').onclick=()=>BZ.open('裏地は龍',ten);BZ.auto('裏地は龍',ten);
  const rows=[['点数',ten.toLocaleString('ja-JP')+'点'],['丈',G.fin?(G.tan==='long'?'長ラン':'極短'):G.tan==='short'?'短ラン（型のみ）':'標準'],['裏ボタン',G.btn+' / 3'],['閉店までの残り',G.fin?left+'分':'なし'],['出前',G.del+'件'],['捕まった回数',G.caught+'回']];
  let best=0;try{best=+localStorage.getItem('uraji-best')||0;if(G.fin&&left>best){best=left;localStorage.setItem('uraji-best',left)}}catch(e){}if(best)rows.push(['最速記録','残り'+best+'分']);
  $('rs').innerHTML=rows.map(a=>`<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join('');$('end').hidden=false;$('bAgain').focus()}
