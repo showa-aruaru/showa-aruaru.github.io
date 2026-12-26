@@ -15,11 +15,12 @@ a{color:inherit}
 header{background:var(--shu);color:#fff;padding:22px max(5vw,16px) 24px}
 h1{margin:0;font-size:clamp(32px,7vw,52px);line-height:1.1;font-weight:400}
 header p{margin:8px 0 0}
-main{background:linear-gradient(#e6cf94 0 62%,var(--tatami) 62%);padding:36px max(5vw,16px) 44px}
+main{background:linear-gradient(#e6cf94,#e6cf94);padding:36px max(5vw,16px) 44px}
 .tv{display:grid;grid-template-columns:minmax(0,1fr) 128px;max-width:860px;margin:auto;background:var(--wood);border:8px solid #8a5432;border-right-color:#4d2a16;border-bottom-color:#4d2a16;padding:18px;gap:18px;text-decoration:none;position:relative}
+article{max-width:860px;margin:0 auto}article+article{margin-top:52px}
 .tv:focus-visible{outline:5px solid var(--shu);outline-offset:5px}
 .scr{background:#111;border:10px solid #221510;border-radius:26px/22px;overflow:hidden}
-.scr img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;image-rendering:pixelated}
 .dial{background:#d8cba6;border:4px solid #4d2a16;display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 8px}
 .dial i{width:74px;height:74px;border-radius:50%;background:linear-gradient(90deg,#222 42%,#eee 42% 58%,#222 58%);border:6px solid #777;transition:transform .15s}
 .dial i+i{width:52px;height:52px;transform:rotate(40deg)}
@@ -35,8 +36,14 @@ footer{padding:22px max(5vw,16px) 40px;max-width:calc(860px + 10vw);margin:auto}
 </style></head><body>
 <header><h1>昭和あるあるゲーム</h1><p>あの頃の「あったあった」を、開くだけで遊べるゲームに。</p></header>
 <main>
+<article>
 <a class="tv" href="ryu/" aria-label="裏地は龍で遊ぶ"><span class="scr"><img src="ryu.png" width="1100" height="640" alt="夕焼けを背にした、龍の裏地の長い学生服。『裏地は龍』の題字と少年"></span><span class="dial" aria-hidden="true"><i></i><i></i><u></u></span></a>
 <section class="info"><div><h2>裏地は龍</h2><p>昭和61年、土曜の半ドン。洋品店が閉まる19時までに、変形学生服を一着そろえろ。1回6分ほどの町内アクション。</p></div><a class="go" href="ryu/">遊ぶ</a></section>
+</article>
+<article>
+<a class="tv" href="tanran/" aria-label="嗚呼！憧れの短ランで遊ぶ"><span class="scr"><img src="tanran.png" width="1100" height="640" alt="夕日町の商店街に立つ、短ランとボンタンの少年"></span><span class="dial" aria-hidden="true"><i></i><i></i><u></u></span></a>
+<section class="info"><div><h2>嗚呼！憧れの短ラン</h2><p>昭和60年、大阪・夕日町。4月から始業式までに稼いで、上下をそろえろ。結末が8通りの育成ゲーム。途中で閉じても続きから遊べる。</p></div><a class="go" href="tanran/">遊ぶ</a></section>
+</article>
 </main>
-<footer><p>PCはキーボード、スマホは画面のボタンで遊べます。ダウンロードも登録も要りません。</p><p>音が出ます。</p><p><a href="kansou/">感想ノートに書く</a>（名前・メール不要）</p><p>遊ばれた回数と結果だけを数えています。名前や端末の情報は集めていません。</p></footer>
+<footer><p>PCでもスマホでも遊べます。ダウンロードも登録も要りません。</p><p>音が出ます。</p><p><a href="kansou/">感想ノートに書く</a>（名前・メール不要）</p><p>遊ばれた回数と結果だけを数えています。名前や端末の情報は集めていません。</p></footer>
 </body></html>

@@ -1,0 +1,98 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>嗚呼！憧れの短ラン</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121328;color:#fff1cf;font:bold 16px monospace}main{width:min(960px,96%);margin:auto;padding:16px 0}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font:1000 clamp(21px,4vw,38px) serif;margin:0;letter-spacing:-1px;transform:skew(-8deg);text-shadow:3px 3px #ad3943;color:#ffdb64}small{font-size:13px;color:#aac2dd}nav{margin:14px 0 0;background:#272c49;padding:12px;border-top:3px solid #555d81}b{color:#ffda65}canvas{width:100%;display:block;image-rendering:pixelated}article{border:3px solid #ffeac2;background:#202440;padding:14px 18px;line-height:1.65;min-height:95px;box-shadow:inset 0 0 0 4px #111329}section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}button{font:inherit;background:#303758;color:inherit;border:2px solid #69769c;box-shadow:0 4px #090a18;padding:10px;cursor:pointer;border-radius:4px}button:hover,button:focus-visible{border-color:#ffda65;color:#ffda65;transform:translateY(-2px)}button small{display:block;margin-top:4px;font-weight:normal}.hot{background:#a33740;border-color:#ff9472}footer button,header button{font-size:13px;padding:6px 10px}footer{font-size:14px} @media(max-width:620px){section{grid-template-columns:1fr 1fr}body{font-size:14px}nav{font-size:12px}small{font-size:11px}}
+</style>
+<script src="../kiroku.js"></script>
+<main><header><h1>嗚呼！憧れの短ラン</h1><small>昭和六十年　大阪・夕日町</small><button id=sound>♪ 音 OFF</button></header>
+<nav id=h></nav><canvas width=480 height=155 id=c></canvas><article id=msg></article><section id=opts></section><footer><span id=wear></span><button onclick="if(confirm('記録を消して４月から始める？')){s=fresh();town()}">最初から</button><small id=save></small><a href="../" style="color:#aac2dd;font-size:13px">ゲームの入口</a></footer></main>
+<script>
+const g=c.getContext('2d'),R=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(x,y,w,h)},ink='#19182c',gold='#ffdc68',cream='#fff0c1',yen=n=>n.toLocaleString()+'円'
+let audio,on=false
+function beep(f=440){if(!on)return;let o=audio.createOscillator(),v=audio.createGain();o.type='square';o.frequency.value=f;v.gain.value=.03;v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);o.connect(v).connect(audio.destination);o.start();o.stop(audio.currentTime+.2)}
+sound.onclick=()=>{audio??=new AudioContext();on=!on;sound.textContent='♪ 音 '+(on?'ON':'OFF');beep(660)}
+const goods=[[['標準服',0,0],['中ラン',6800,1],['短ラン',9800,3],['極短ラン',13800,4],['長ラン',15800,4],['超長ラン・黒龍',22800,5]],[['標準ズボン',0,0],['ストレート',3800,1],['ボンタン',6800,3],['ドカン',7800,3],['バナナボンタン',8800,4],['超極太',12800,5]],[['スポーツ刈り',0,0],['リーゼント',1500,2],['アイパー',1800,2]],[['黒いカバン',0,0],['赤テープ鞄',500,1],['白エナメル靴',2200,2],['金龍刺繍',3800,3]]]
+const fresh=()=>({w:0,m:380,f:0,a:45,r:0,j:0,e:[0,0,0,0],own:['00','10','20','30'],log:'校門で見た鬼塚先輩の短ラン、めっちゃかっこええ…。９月の始業式までに、俺も上下そろえたる！ まずは商店街で稼ごか。'})
+let s=fresh(),p,t=0
+try{s=JSON.parse(localStorage.tanran85)||s}catch{}
+function boy(x,y,z,e){
+g.save();g.translate(x,y);g.scale(z,z)
+let [u,l,h,d]=e,W=[4,3,7,8,8,10][l],L=[17,16,12,10,21,26][u],skin='#ffb582',blue='#30344d'
+R(-12,31,25,2,'#73384c')
+for(let i of [-1,1]){
+for(let a=14;a<30;a++){let w=l==3?W:Math.round(3+(W-3)*Math.sin((a-14)/16*Math.PI));let X=i<0?-w-1:1;R(X,a,w,1,ink);R(X+1,a,1,1,blue)}
+R(i<0?-7:1,29,6,2,d==2?cream:ink);R(i<0?-9:6,7,4,11,ink);R(i<0?-8:7,18,2,2,skin)}
+R(-6,8,13,6,cream);R(-6,14,13,1,gold);R(-6,5,13,L-4,ink);R(-5,7,2,L-7,blue);R(5,7,1,L-7,blue)
+for(let a=7;a<Math.min(18,L);a+=3)R(0,a,1,1,gold)
+if(d==3)for(let a=0;a<7;a++)R(3+Math.round(Math.sin(a)),7+a,2,1,gold)
+R(6,20,8,d==1?4:7,ink);R(7,21,6,1,d==1?'#ff5143':blue)
+R(-6,-5,13,9,skin);R(-4,4,9,1,skin);R(-7,-8,15,6,ink);R(-5,-10,11,3,ink);R(-7,-3,2,4,ink);R(6,-3,2,4,ink)
+if(h==1){R(-5,-12,16,5,ink);R(0,-14,12,6,ink);R(1,-13,9,1,'#57577a')}
+if(h==2)for(let a=-7;a<8;a+=3)R(a,-11,2,10,ink)
+for(let a of [-3,3]){R(a,-1,1,2,ink);R(a-1,-2,3,1,ink)}R(0,3,2,1,'#913e39');g.restore()}
+function scene(e,shop=false){
+let grad=g.createLinearGradient(0,0,0,98);['#82548e','#ff8461','#ffce78','#ffed9d'].forEach((v,i)=>grad.addColorStop(i/3,v));R(0,0,480,155,grad)
+for(let y=-21;y<=21;y++){let w=Math.floor(Math.sqrt(441-y*y));R(261-w,50+y,2*w+1,1,cream)}
+for(let i=0;i<40;i++){let y=65+Math.floor(12*Math.sin(i*7));R(i*13,y,14,40,'#a75966');R(i*13+6,y-5,3,5,'#a75966')}
+R(0,95,480,60,'#ba6962')
+for(let i=0;i<60;i++){let w=12+i*2;R(252-w,95+i,w*2,1,i%4?'#eb925f':'#ef9d66')}
+for(let x of [155,308]){R(x,8,4,101,ink);R(x-8,15,21,3,ink);for(let j=0;j<3;j++)for(let i=0;i<153;i++)R(155+i,15+j*5+Math.floor(Math.sin(i/153*Math.PI)*(12+j*3)),1,1,ink)}
+function store(x,y,w,name,col){
+R(x,y,w,116-y,ink);R(x+3,y+3,w-6,20,cream);g.fillStyle=ink;g.font='bold 13px sans-serif';g.textAlign='center';g.fillText(name,x+w/2,y+18,w-8)
+for(let i=x+5;i<x+w-10;i+=12){R(i,y+31,10,74-y,'#feaf53');R(i,y+34,10,12,'#ffdf83');R(i,96,10,9,'#9e4746')}
+for(let i=0;i<w-7;i+=8){R(x+i,y+24,8,9,i%16?cream:col);R(x+i,y+33,8,2,'#622e42')}
+R(x,111,w,3,'#744153')}
+store(0,27,100,'学生服　極 東','#d33439');store(100,48,69,'たこ焼','#22616b');store(321,44,72,'ゲーム','#267480');store(393,22,87,'理 容 室','#df4542')
+for(let i=0;i<8;i++){R(177+i*3,86+i*4,3,3,'#ffc977');R(307-i*2,87+i*4,3,3,'#ffc977')}
+R(19,88,24,38,'#bc2837');R(21,91,20,13,cream);for(let i=0;i<5;i++)R(22+4*i,94,3,7,i%2?'#467599':'#eb5940');R(24,118,14,3,ink)
+if(shop){R(159,0,162,155,ink);R(162,2,156,153,'#59506b');R(167,6,146,149,'#d79567');R(171,10,138,145,'#ffdb95')}
+boy(240,shop?54:66,shop?3:2.5,e)}
+function renderGame(who,line,e=s.e,shop=false){
+let power=e.reduce((n,v,i)=>n+goods[i][v][2],0)
+h.innerHTML='<b>'+(s.w>=20?'８月末〜始業式':(4+Math.floor(s.w/4))+'月 第'+(s.w%4+1)+'週　残り'+(20-s.w)+'週')+'</b><span>所持金 <b>'+yen(s.m)+'</b></span><span>友情 '+s.f+'　学力 '+s.a+'　警戒 '+s.r+'</span>'
+scene(e,shop);wear.textContent='★ ツッパリ度 '+power+'　'+e.map((v,i)=>goods[i][v][0]).join(' / ')
+msg.innerHTML='<b>◆ '+who+'</b><br>'+line;opts.replaceChildren()
+try{localStorage.tanran85=JSON.stringify(s);save.textContent='自動保存済み'}catch{save.textContent='保存できません'}}
+function btn(a,b,fn,hot=false){let el=document.createElement('button');el.innerHTML=a+'<small>'+b+'</small>';el.onclick=()=>{beep();fn()};if(hot)el.className='hot';opts.append(el)}
+function town(){
+if(s.w>=20)return end()
+if(s.event)return eventMenu()
+renderGame('山田ヒロシ　中１',s.log)
+btn('商店街','配達の手伝い ＋1,500円',()=>go('コロッケの配達完了！ おばちゃん、次も頼むで。',1500,0,1))
+btn('河川敷','先輩と古紙回収 ＋900円',()=>go('鬼塚先輩「友情３になったら、俺のボンタンやるわ」',900,1))
+btn('学生服の極東','試着・購入・着替え ／ 週消費なし',()=>{p=s.e.slice();t=0;shop()},true)
+btn('自宅','洗車 ＋600円・警戒−３',()=>go('母「今日はえらい素直やな。何たくらんでんの？」',600,0,-3))
+btn('学校','勉強・学力＋９',()=>{s.a=Math.min(100,s.a+9);go(s.a>=90?'90点突破！ ごほうびと参考書代、合わせて2,000円や！':'テストは'+s.a+'点。90点から毎回2,000円もらえるで。',s.a>=90?2000:300,0,-1)})
+btn('ゲームセンター','100円・目押しで友情アップ',arcade)}
+function go(line,m=0,f=0,r=0){
+if(!s.w)kazoeru({play:'嗚呼！憧れの短ラン'})
+s.w++;s.m+=m;s.f+=f;s.r=Math.max(0,s.r+r)
+s.log=line+(m?'　'+(m>0?'+':'')+yen(m):'')
+if(s.f>=3&&!s.own.includes('12')){s.own.push('12');s.e[1]=2;s.log+='　先輩からボンタンをもろた！ さっそく履いてみた。'}
+s.event=[4,9,14,18].includes(s.w);town()}
+function eventMenu(){
+let [who,q,...choices]=({
+4:['母ちゃん','この短ランのカタログ、あんたのか？',['正直に話す','警戒−２',0,0,-2],['マサやんのや！','警戒＋２・小遣い＋1,000円',1000,0,2]],
+9:['鬼塚先輩','夏祭りの屋台、人手が足りんねん。',['一緒に店番','友情＋２',800,2,0],['夜まで働く','警戒＋２',2800,0,2]],
+14:['おばあちゃん','ヒロシ、お小遣い何に使うんや？',['制服の足しに','＋3,000円',3000,0,1],['みんなで花火','友情＋２',500,2,-2]],
+18:['ゴリ松先生','始業式は校門で待ってるぞ、山田。',['掃除を手伝う','警戒−５',0,0,-5],['先輩に相談','友情＋２',0,2,0]]})[s.w]
+renderGame(who,s.log+'<br>'+q);for(let [a,b,m,f,r] of choices)btn(a,b,()=>{s.event=false;s.m+=m;s.f+=f;s.r=Math.max(0,s.r+r);s.log='「'+a+'」を選んだ。'+(m?' ＋'+yen(m):'')+'　警戒10以上で始業式に呼び止められるで。';if(s.f>=3&&!s.own.includes('12')){s.own.push('12');s.e[1]=2;s.log+=' 先輩からボンタンをもろた！'}town()})}
+function shop(){
+let cost=p.reduce((a,v,i)=>a+(s.own.includes(''+i+v)?0:goods[i][v][1]),0)
+renderGame('極東のおっちゃん　｜　試着中','「似合うやんか！」　合計 '+yen(cost)+(cost>s.m?'　あと '+yen(cost-s.m):'　購入後 '+yen(s.m-cost)),p,true)
+;['上着','ズボン','髪型','小物・刺繍'].forEach((a,i)=>btn((i==t?'▼ ':'')+a,goods[i][p[i]][0],()=>{t=i;shop()},i==t))
+btn('決定・着用',cost>s.m?'所持金不足':yen(cost),()=>{if(cost>s.m){beep(110);return}s.m-=cost;s.e=p.slice();p.forEach((v,i)=>{if(!s.own.includes(''+i+v))s.own.push(''+i+v)});s.log='鏡の前で３回まわった。どっから見ても決まってるわ！';town()},true)
+btn('街へ戻る','試着を取り消す',town)
+goods[t].forEach(([a,m,k],i)=>btn((p[t]==i?'✓ ':'')+a,(s.own.includes(''+t+i)?'所持':yen(m))+'　★'+k,()=>{p[t]=i;shop()}))}
+function arcade(){if(s.m<100){s.log='100円足りへん！';return town()}
+renderGame('ゲーセン・一発勝負','黄色のゾーンで止めろ！ 成功で友情＋２。５回遊ぶとゲーセンの帝王や。')
+let x,start=performance.now(),id
+function tick(){x=Math.round(240+135*Math.sin((performance.now()-start)/270));R(90,119,300,20,ink);R(216,121,48,16,gold);R(x-2,118,5,22,'white');id=requestAnimationFrame(tick)}tick()
+btn('止める！','100円',()=>{cancelAnimationFrame(id);s.j++;let win=Math.abs(x-240)<=24;go(win?'大成功！ ギャラリーが沸いた！':'惜しい！ マサやん、もう一回だけ…',-100,win?2:0,1)},true);btn('やめる','無料',()=>{cancelAnimationFrame(id);town()})}
+function end(){
+if(!s.done){renderGame('８月31日　夜',s.log+'<br>明日は始業式。最後の買い物、忘れてへんか？ 警戒10以上やと先生に見つかるで。');btn('最後の試着','極東へ',()=>{p=s.e.slice();shop()});btn('校門をくぐる','この服で決める！',()=>{s.done=true;end()},true);return}
+let [u,l,h,d]=s.e,full=u&&l
+let [a,b]=s.r>=10&&u?['幻のデビュー','校門まであと３歩。ゴリ松先生のメジャーが伸びてきた。「山田、職員室や！」']:full&&h&&d&&s.f>=5?['俺たちの始業式','先輩が黙って親指を立てた。マサやんと肩を並べて歩く。去年までの俺に、この姿を見せたい。']:full&&s.f>=3?['青春の友情','「お前もそれ買うたんか！」マサやんとお揃い。二人で笑いながら校門をくぐった。']:full?['伝説のツッパリ','１年の廊下が静まり返った。「あれ、山田やんな？」 せや。俺や！']:s.j>=5?['ゲーセンの帝王','制服はそろわんかった。でもハイスコアには俺の名前が並んでる。']:s.a>=90?['まさかの優等生','小遣い目当てで勉強してたら学年トップや。']:u?['恋の勘違い','アケミちゃん「私、標準服が好きやねん」…今それ言う？']:['母ちゃんの勝利','「ほら、ちょうどええ大きさになったやろ」…ちょっとだけ背が伸びた夏やった。']
+if(!s.sent){s.sent=true;kazoeru({result:'嗚呼！憧れの短ラン：'+a})}
+renderGame('終幕　◆ '+a,b);btn('もう一度遊ぶ','４月から',()=>{s=fresh();town()},true);btn('感想を書く','名前はいりません',()=>location.href='../kansou/?game=tanran')}
+town()
+</script></main></html>

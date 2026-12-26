@@ -29,7 +29,7 @@ select{height:48px}textarea:focus-visible,select:focus-visible{outline:4px solid
 <div id="write"><h1>感想ノート</h1>
 <p>名前もメールアドレスも要りません。書きたいところだけでどうぞ。読むのは作者だけで、ここには公開されません。</p>
 <form id="f">
-<div class="w"><label class="q" for="game">遊んだゲーム</label><select id="game" name="game"><option>裏地は龍</option></select></div>
+<div class="w"><label class="q" for="game">遊んだゲーム</label><select id="game" name="game"><option>裏地は龍</option><option>嗚呼！憧れの短ラン</option></select></div>
 <fieldset><legend>面白さ</legend><div class="c" id="fun"></div></fieldset>
 <fieldset><legend>時間は？</legend><div class="c" id="time"></div></fieldset>
 <div class="w"><label class="q" for="text">感想</label><textarea id="text" name="text" maxlength="1000"></textarea></div>
@@ -42,6 +42,7 @@ select{height:48px}textarea:focus-visible,select:focus-visible{outline:4px solid
 <script>
 {const $=i=>document.getElementById(i),mk=(n,a)=>$(n).innerHTML=a.map(v=>`<label><input type="radio" name="${n}" value="${v}"><span>${v}</span></label>`).join('');
 mk('fun',['5 最高','4 面白い','3 ふつう','2 いまひとつ','1 つまらない']);mk('time',['きつい','ちょうどいい','ゆるい']);
+if(new URLSearchParams(location.search).get('game')==='tanran')$('game').selectedIndex=1;
 const KEY='kansou-draft',f=$('f'),get=()=>Object.fromEntries(new FormData(f));
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['text','next'])if(d[k])$(k).value=d[k]}catch(e){}
 f.oninput=()=>{try{localStorage.setItem(KEY,JSON.stringify(get()))}catch(e){}};
