@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昭和あるあるゲーム</title>
+<meta name="description" content="昭和の「あったあった」をブラウザで遊べるゲームにしました。PCでもスマホでも、開くだけで遊べます。">
+<meta property="og:title" content="昭和あるあるゲーム">
+<meta property="og:description" content="昭和の「あったあった」を、開くだけで遊べるゲームに。">
+<meta property="og:image" content="https://showa-aruaru.github.io/ryu.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+:root{color-scheme:light;--tatami:#c9b77a;--wood:#6b3d22;--dark:#2a1a14;--kami:#f8eecf;--shu:#cf3a28}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--kami);color:var(--dark);font:18px/1.7 "DotGothic16","Hiragino Sans","Yu Gothic",sans-serif}
+a{color:inherit}
+header{background:var(--shu);color:#fff;padding:22px max(5vw,16px) 24px}
+h1{margin:0;font-size:clamp(32px,7vw,52px);line-height:1.1;font-weight:400}
+header p{margin:8px 0 0}
+main{background:linear-gradient(#e6cf94 0 62%,var(--tatami) 62%);padding:36px max(5vw,16px) 44px}
+.tv{display:grid;grid-template-columns:minmax(0,1fr) 128px;max-width:860px;margin:auto;background:var(--wood);border:8px solid #8a5432;border-right-color:#4d2a16;border-bottom-color:#4d2a16;padding:18px;gap:18px;text-decoration:none;position:relative}
+.tv:focus-visible{outline:5px solid var(--shu);outline-offset:5px}
+.scr{background:#111;border:10px solid #221510;border-radius:26px/22px;overflow:hidden}
+.scr img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.dial{background:#d8cba6;border:4px solid #4d2a16;display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 8px}
+.dial i{width:74px;height:74px;border-radius:50%;background:linear-gradient(90deg,#222 42%,#eee 42% 58%,#222 58%);border:6px solid #777;transition:transform .15s}
+.dial i+i{width:52px;height:52px;transform:rotate(40deg)}
+.tv:hover .dial i:first-child{transform:rotate(60deg)}
+.dial u{flex:1;width:84px;min-height:36px;background:repeating-linear-gradient(#4d2a16 0 4px,#d8cba6 4px 10px)}
+.info{max-width:860px;margin:26px auto 0;background:var(--kami);border:4px solid var(--dark);padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
+h2{margin:0 0 4px;font-size:32px;line-height:1.2;font-weight:400}.info p{margin:0}
+.go{background:var(--shu);color:#fff;text-decoration:none;padding:16px 28px;font-size:20px;border-bottom:5px solid #86200f;text-align:center}
+.go:focus-visible{outline:4px solid var(--dark);outline-offset:3px}
+footer{padding:22px max(5vw,16px) 40px;max-width:calc(860px + 10vw);margin:auto}footer p{margin:0 0 6px}
+@media(max-width:600px){.tv{grid-template-columns:1fr;padding:10px;gap:10px}.dial{flex-direction:row;padding:8px 12px}.dial i{width:46px;height:46px}.dial i+i{width:36px;height:36px}.info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.dial i{transition:none}}
+</style></head><body>
+<header><h1>昭和あるあるゲーム</h1><p>あの頃の「あったあった」を、開くだけで遊べるゲームに。</p></header>
+<main>
+<a class="tv" href="ryu/" aria-label="裏地は龍で遊ぶ"><span class="scr"><img src="ryu.png" width="1100" height="640" alt="夕焼けを背にした、龍の裏地の長い学生服。『裏地は龍』の題字と少年"></span><span class="dial" aria-hidden="true"><i></i><i></i><u></u></span></a>
+<section class="info"><div><h2>裏地は龍</h2><p>昭和61年、土曜の半ドン。洋品店が閉まる19時までに、変形学生服を一着そろえろ。1回6分ほどの町内アクション。</p></div><a class="go" href="ryu/">遊ぶ</a></section>
+</main>
+<footer><p>PCはキーボード、スマホは画面のボタンで遊べます。ダウンロードも登録も要りません。</p><p>音が出ます。</p></footer>
+</body></html>
