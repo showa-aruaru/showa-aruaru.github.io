@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>まだおるん？</title>
+<meta name="description" content="夕飯どきの友達の家、どこまで居座れる？おばちゃんの視線をかわし、社交辞令の本音を読む、昭和あるあるゲーム。">
+<meta property="og:title" content="まだおるん？">
+<meta property="og:description" content="夕飯どきの友達の家、どこまで居座れる？">
+<meta property="og:image" content="https://showa-aruaru.github.io/madaorun.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#3a1f1a;--wood:#5a3022;--ink:#fff1d6;--dim:#e0b994;--red:#e8452c;--gold:#ffc043;--paper:#fff1d6;--sumi:#2a1512}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 DotGothic16,"MS Gothic",monospace;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:720px;margin:auto;padding:10px 16px 24px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+#hud{display:grid;grid-template-columns:auto 1fr 1fr 1fr auto;gap:12px;align-items:end;margin-bottom:8px}
+#clock{font-size:34px;line-height:1;color:var(--gold)}
+.g{font-size:13px;line-height:1.3}
+.g i{display:block;height:12px;background:#21100d;margin-top:3px;padding:2px}
+.g b{display:block;height:100%;width:0;background:var(--red)}
+#gf b{background:#ff8fa3}#gh b{background:#7cc4e8}
+#snd{background:var(--wood);width:44px;height:44px;font-size:13px;padding:0}
+@media(max-width:480px){#hud{gap:8px}#clock{font-size:25px}}
+</style>
+<div id="hud">
+  <div id="clock">5:00</div>
+  <div class="g" id="ga">気まずさ<i><b></b></i></div>
+  <div class="g" id="gf">好感度<i><b></b></i></div>
+  <div class="g" id="gh">腹ペコ<i><b></b></i></div>
+  <button id="snd" aria-label="音の切り替え">音 入</button>
+</div>
+<style>
+#stage{position:relative;border:6px solid var(--wood);background:#000;line-height:0}
+#cv{width:100%;image-rendering:pixelated;display:block}
+#title{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#2a1512a8;line-height:1.3}
+h1{margin:0;font-size:clamp(38px,11vw,68px);line-height:1.05;font-weight:400;text-shadow:4px 4px 0 var(--red)}
+#title p{margin:12px 0 0}
+#say{position:absolute;left:8px;right:8px;bottom:8px;background:var(--paper);color:var(--sumi);display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px;line-height:1.45;border:3px solid var(--sumi);align-items:center}
+#face{width:64px;height:64px;image-rendering:pixelated}
+#say small{display:block;font-size:13px;color:#8c4a2c}
+</style>
+<div id="stage">
+  <canvas id="cv" width="288" height="192" role="img" aria-label="昭和の茶の間。テレビの前に子どもが二人、奥にのれんのかかった台所"></canvas>
+  <div id="title"><h1>まだおるん？</h1><p>夕飯どきの友達の家、どこまで居座れる？</p></div>
+  <div id="say" hidden><canvas id="face" width="32" height="32"></canvas><div><small id="who"></small><span id="txt"></span></div></div>
+</div>
+<style>
+#panel{padding-top:12px;min-height:236px}
+#how{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:5px}
+#how b{color:var(--gold);font-weight:400}
+.big{display:block;width:100%;min-height:56px;background:var(--red);color:#fff;font-size:20px;box-shadow:0 5px 0 #8c2114}
+.big:active{transform:translateY(4px);box-shadow:none}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pads button{min-height:112px;font-size:23px;line-height:1.3;color:#fff;background:var(--red);box-shadow:0 6px 0 #8c2114}
+.pads #bh{background:#23705f;box-shadow:0 6px 0 #113f35}
+.pads button.on{transform:translateY(5px);box-shadow:none;filter:brightness(1.2)}
+.pads small{display:block;font-size:13px}
+#bg{margin-top:20px;width:100%;min-height:48px;background:var(--wood);font-size:16px}
+#tb{height:8px;background:#21100d;margin-bottom:10px}#tb b{display:block;height:100%;background:var(--gold)}
+#opts{display:grid;gap:9px}
+#opts button{min-height:54px;background:var(--paper);color:var(--sumi);text-align:left;padding:8px 14px;font-size:17px;box-shadow:0 4px 0 #b98d63}
+#opts button:hover{background:#fff}
+#res h2{margin:0;font-weight:400;font-size:27px;line-height:1.25;color:var(--gold)}
+#res p{margin:6px 0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lnk{display:grid;place-items:center;margin-top:12px;color:inherit;text-decoration:none}.lnk:focus-visible,#iri:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#iri{display:inline-block;padding:10px 0;color:var(--dim);font-size:15px}
+.sub{background:var(--wood);min-height:56px;font-size:16px}
+</style>
+<div id="panel">
+  <div id="p-title">
+    <ul id="how">
+      <li><b>遊ぶ</b>　押している間、時間が早く進む。見つかると気まずい</li>
+      <li><b>手伝う</b>　大人が見ている時だけ、好感度が上がる</li>
+      <li><b>帰る</b>　自分から帰れば記録はそのまま。追い出されたら半分</li>
+      <li>包丁の音が止まって、のれんが揺れたら要注意。夜はおっちゃんの新聞も動く</li>
+    </ul>
+    <button class="big" id="start">おじゃまします</button>
+    <p id="best"></p>
+  </div>
+  <div id="p-play" hidden>
+    <div class="pads">
+      <button id="bp">遊ぶ<small>長押し（← か Z）</small></button>
+      <button id="bh">手伝う<small>長押し（→ か X）</small></button>
+    </div>
+    <button id="bg">ほな、そろそろ帰るわ（G）</button>
+  </div>
+  <div id="p-ask" hidden><div id="tb"><b></b></div><div id="opts"></div></div>
+  <div id="p-end" hidden>
+    <div id="res"><h2></h2><p></p></div>
+    <div class="two"><button class="big" id="again">もう一回</button><button class="sub" id="copy">結果をコピー</button></div>
+    <a class="sub lnk" href="../kansou/?game=madaorun">感想を書く（名前はいりません）</a>
+  </div>
+</div>
+<a id="iri" href="../">ゲームの入口</a>
+</main>
+<script src="../kiroku.js"></script>
+<script>
+const $=i=>document.getElementById(i), R=Math.random, pick=a=>a[R()*a.length|0], clamp=v=>Math.max(0,Math.min(100,v));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- セリフ。[選択肢, 気まずさ, 好感度, 返事] ---------- */
+const EARLY=[
+ {w:'おばちゃん',t:'もう暗なってきたねえ。日ぃ落ちるん、早なったわ',h:'そろそろ帰り',o:[['すぐ片付けます！（帰るとは言うてない）',-8,6,'あら、えらいねえ'],['ほんまや、きれいな夕焼けですね',6,0,'…せやねえ'],['まだ全然いけます！',20,-6,'何がいけるん？']]},
+ {w:'おばちゃん',t:'お母さん、心配してはらへん？',h:'帰ってほしい',o:[['夕飯までには帰るって言うてあります',-6,4,'そう。うち、もう夕飯やけどね'],['うち、放任主義なんで',16,-5,'…へえ、そうなん'],['おばちゃんのほうが優しいです',2,8,'ま、口がうまいわ']]},
+ {w:'おばちゃん',t:'宿題は、もう終わったん？',h:'うちの子にもさせたい',o:[['ここで一緒にやってもいいですか',-8,8,'助かるわあ。やらせたって'],['先生が出し忘れました',10,-2,'うちの子は出た言うてたで'],['あしたの朝やります',14,-4,'うちの子に聞かさんといて']]},
+ {w:'おばちゃん',t:'白いジュース、もう一杯いる？',h:'これを飲んだら帰り',o:[['もう十分いただきました',-7,6,'遠慮せんでええのに（にっこり）'],['濃いめでお願いします',18,-6,'…濃いめ、ねえ'],['氷だけもらいます',6,0,'氷だけ？']]},
+ {w:'おばちゃん',t:'あんた、よう来てくれるねえ。きのうも来てたねえ',h:'来すぎや',o:[['おじゃまばっかりしてすみません',-9,7,'ええのよ、ええのよ'],['おとといも来ました',15,-3,'知ってる'],['ここ、第二の家なんで',12,2,'家賃もらおかな']]},
+ {w:'おばちゃん',t:'ちょっと、お醤油切らしてもうたわあ',h:'帰りついでに…',o:[['ぼく、買うてきます！',-6,14,'ほんま？助かるわ（戻ってきてもうた）'],['ソースでもいけますよ',8,0,'煮物やで？'],['うちの家、あります！',12,-2,'ほな取りに帰り']]}
+];
+const DAD=[
+ {w:'おっちゃん',t:'おう。…どこの子や？',h:'知らん子がおる',f:'dad',o:[['おじゃましてます！（正座）',-6,8,'おう。ゆっくり…していき'],['おかえりなさい、お父さん',14,4,'わしはお前の父ちゃんちゃうぞ'],['そっちこそ誰ですか',34,-14,'この家の主や！']]},
+ {w:'おっちゃん',t:'なんや、靴が一足多い思たら',h:'まだおるんか',f:'dad',o:[['靴、そろえときました',-7,9,'お。ええ心がけや'],['五足ありますよ',14,-3,'数えんでええ'],['お仕事、おつかれさまです',-3,6,'うちの子にも言わせたいわ']]}
+];
+const LATE=[
+ {w:'おっちゃん',t:'野球、延長やな。…坊主、どっちの応援や？',h:'答えによっては帰す',f:'dad',o:[['おっちゃんと同じほうです',-7,8,'わかっとるやないか'],['アニメに替えていいですか',26,-10,'あかん'],['引き分けがいいです',6,0,'一番あかん答えや']]},
+ {w:'おばちゃん',t:'お風呂、わいたけど…',h:'うちの家族の話やで',o:[['お先にどうぞ',4,2,'うちの風呂やで'],['そろそろ失礼する準備をします',-9,6,'準備ね、準備'],['一番風呂いただきます',30,-12,'お父さんより先に！？']]},
+ {w:'おばちゃん',t:'お布団、敷かなあかんわあ',h:'そこ、どいて',o:[['敷くの手伝います！',-8,12,'あら、上手やねえ'],['ぼく、端っこでいいです',20,-2,'寝る気かいな'],['ここだけ残しといてください',26,-8,'島みたいになるやん']]},
+ {w:'おばちゃん',t:'明日も学校、早いんちゃう？',h:'今日が終わってまう',o:[['ほんまですね、時間割そろえます',-6,5,'…ここで？'],['明日は休むんで',24,-8,'元気やないの'],['ここからのほうが学校近いんです',8,6,'理屈は合うてるわ']]}
+];
+const PHONE={w:'自分のお母ちゃん（電話）',t:'あんた！何時や思てんの！はよ帰っといで！',h:'本音と建前、完全一致',f:'tel',o:[['おばちゃんに代わる',-4,-4,'「うちの子がすみません〜」「いえいえ〜」（15分）',15],['あと10分だけ！',8,0,'「さっきも聞いた！」'],['ただいま留守にしております',22,-4,'「あんたの声やないの！」']]};
+
+/* ---------- 音 ---------- */
+let ac,snd=true;
+function beep(f,d=.08,type='square',v=.05,to){ if(!snd||!ac)return; const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime; o.type=type;o.frequency.setValueAtTime(f,t); if(to)o.frequency.exponentialRampToValueAtTime(to,t+d); g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02); }
+const tune=(a,gap=130)=>a.forEach((f,i)=>setTimeout(()=>f&&beep(f,.16),i*gap));
+
+/* ---------- 状態 ---------- */
+let G=null,mode='title',act='sit',held={},best=0,last=0,T=0;
+try{best=+localStorage.getItem('madaorun-best')||0}catch(e){}
+const hhmm=m=>`${5+(m/60|0)}:${String(m%60|0).padStart(2,'0')}`;
+const dur=m=>`${m/60|0}時間${String(m%60|0).padStart(2,'0')}分`;
+function fresh(){
+ const e=[...EARLY].sort(()=>R()-.5),l=[...LATE].sort(()=>R()-.5);
+ return {m:0,aw:5,fav:20,hun:10,mom:{s:'away',t:3.5},dad:{s:'none',t:6},chop:0,see:0,food:false,ate:false,msg:'',msgT:0,
+  ev:[[28,e[0]],[58,e[1]],[86,e[2]],[106,pick(DAD)],[120,'dinner'],[162,PHONE],[196,l[0]],[232,l[1]],[270,'stay'],[300,'end']]};
+}
+function show(p){for(const k of['title','play','ask','end'])$('p-'+k).hidden=k!==p; $('title').hidden=p!=='title'; mode=p; held={};setAct();}
+function setAct(){act=held.p&&!held.h?'play':held.h?'help':'sit';$('bp').classList.toggle('on',act==='play');$('bh').classList.toggle('on',act==='help');}
+function start(){ if(!ac)try{ac=new(window.AudioContext||webkitAudioContext)()}catch(e){} ac?.resume?.(); G=fresh();say();show('play');kazoeru({play:'まだおるん？'});tune([523,659,784,659]);}
+function say(w,t,f='mom',mood=0){$('say').hidden=!t;if(!t)return;$('who').textContent=w;$('txt').textContent=t;face(f,mood);}
+function toast(w,t,f,mood,sec=2.6){say(w,t,f,mood);G.msgT=sec;}
+
+/* 三択。opts: [文, 実行する関数] */
+let ask=null;
+function choose(w,t,f,mood,opts,sec,out){
+ say(w,t,f,mood);show('ask');G.msgT=0;
+ ask={t:sec,max:sec,out,at:performance.now(),opts:opts.map(o=>o).sort(()=>R()-.5)};
+ $('opts').replaceChildren(...ask.opts.map((o,i)=>{const b=document.createElement('button');b.textContent=`${i+1}. ${o[0]}`;b.onclick=()=>answer(i);return b}));
+ beep(330,.1);setTimeout(()=>beep(440,.12),100);
+}
+function answer(i){ if(!ask||performance.now()-ask.at<350)return; const a=ask;ask=null;show('play');(i<0?a.out:a.opts[i][1])(); }
+function bump(a,f){G.aw=clamp(G.aw+a);G.fav=clamp(G.fav+f);if(a>9)beep(160,.3,'sawtooth',.06,70);else if(a<0)tune([660,880],90);}
+function runEv(e){
+ if(e==='dinner')return dinner(0,G.fav>=50,R()<.5?1:2);
+ if(e==='stay')return G.fav>=80?stay():toast('おばちゃん','（時計を見る）（こっちを見る）（時計を見る）','mom',2,3),G.fav<80&&bump(16,0);
+ if(e==='end')return finish('car');
+ choose(e.w,e.t,e.f||'mom',1,e.o.map(o=>[o[0],()=>{bump(o[1],o[2]);if(o[4])G.m+=o[4];toast(e.w+`　本音「${e.h}」`,o[3],e.f||'mom',o[1]>9?2:o[1]<0?0:1,3.2)}]),8,
+  ()=>{bump(15,-3);toast(e.w,'…聞こえてる？',e.f||'mom',2)});
+}
+/* 夕飯のお誘い：本気なら遠慮の回数を読む。社交辞令なら乗ってはいけない */
+function dinner(n,real,need){
+ G.food=true;
+ const t=real?(n===0?'せっかくやし、ご飯食べていき！':n<need?'そんなん言わんと。ようけ作ったし':'もうお茶碗によそうてもうたで。ほんまにええの？'):'…よかったら…あんたも…食べて…いく？';
+ const eat=()=>{ if(!real){bump(42,-15);toast('おばちゃん　本音「まさか乗るとは」','え。…あ、ほんま？…おかず、足りるかな','mom',2,3.5);return void(G.aw<100&&meal());}
+   if(n<need){bump(12,-8);toast('おばちゃん','返事はやっ。まあ、すわり','mom',1,3);}else{bump(-25,14);toast('おばちゃん','はいはい、たんと食べ！','mom',0,3);} meal();};
+ const no=()=>{ if(!real){bump(-12,12);toast('おばちゃん　本音「助かった」','そう？悪いねえ（一家が食べ始めた。漫画を逆さまに読む）','mom',0,4);return;}
+   if(n>=need)return finish('polite'); dinner(n+1,real,need);};
+ choose('おばちゃん',t,'mom',real?0:1,[['いいんですか！いただきます！',eat],['いえいえ、悪いですから',no],['ええ匂いですねえ…',()=>{real?(bump(4,2),dinner(Math.min(n+1,need),real,need)):(bump(18,-4),toast('おばちゃん','…匂いだけやで','mom',2))}]],8,no);
+}
+function meal(){G.ate=true;G.hun=0;G.m=Math.max(G.m,150);tune([523,587,659,784,1047]);}
+function stay(){choose('おばちゃん','もう遅いし…泊まっていくか？お母さんには電話しとくわ','mom',0,[['ええんですか！お世話になります！',()=>finish('stay')],['いえ、着替えがないんで',()=>{bump(0,2);choose('おばちゃん','うちの子の寝巻きがあるがな','mom',0,[['ほな、お言葉に甘えて！',()=>finish('stay')],['枕が変わると寝られへんので',()=>finish('car')]],8,()=>finish('stay'))}],['朝ごはんはパンですか？',()=>{bump(22,-4);G.aw<100&&toast('おばちゃん','注文つけるんかいな！この話はなしや','mom',2)}]],8,()=>finish('car'));}
+
+/* ---------- 毎コマの進行 ---------- */
+function watcher(w,dt,on){ // away→tell→look
+ w.t-=dt; if(w.t>0)return; const late=Math.min(1,G.m/240);
+ if(w.s==='away'){w.s='tell';w.t=.95-.4*late;on&&beep(on,.09,'triangle',.09);}
+ else if(w.s==='tell'){ if(R()<.2){w.s='away';w.t=1+R()*2;}else{w.s='look';w.t=1.3+R()*1.4;} }
+ else{w.s='away';w.t=(2.4+R()*3.8)*(1-.25*late);G.see=0;}
+}
+const seen=()=>G.mom.s==='look'||G.dad.s==='look';
+function step(dt){
+ if(mode==='ask'){ask.t-=dt;if(ask.t<=0)answer(-1);return;}
+ if(mode!=='play')return;
+ const g=G; if(g.msgT>0&&(g.msgT-=dt)<=0)say();
+ g.m+=dt*(act==='play'?2.9:.75);
+ watcher(g.mom,dt,220);
+ if(g.m>106){if(g.dad.s==='none')g.dad={s:'away',t:5};if(!(g.dad.s==='away'&&g.mom.s!=='away'))watcher(g.dad,dt*.6,140);}
+ const s=seen(),late=g.m/300;
+ g.aw+=dt*(.5+2*late);
+ if(act==='play'&&s){g.see+=dt;if(g.see>.18){g.aw+=dt*48;g.fav-=dt*8;}}
+ else if(act==='help'&&s){g.aw-=dt*3;g.fav+=dt*2.6;}
+ else if(s)g.aw+=dt*1.5;
+ g.hun+=dt*((g.ate?.9:g.m>70?2.4:1.6)+(act==='help'?1:0));
+ g.aw=clamp(g.aw);g.fav=clamp(g.fav);
+ if(g.hun>=100){g.hun=45;g.aw=clamp(g.aw+16);beep(95,.7,'sawtooth',.09,48);toast('おなか','ぐううううう〜〜〜','you',2,1.8);}
+ if(g.mom.s==='away'&&g.m<120&&(g.chop-=dt)<=0){g.chop=.27;beep(720,.03,'triangle',.045,300);}
+ if(g.aw>=100)return finish('out');
+ if(g.ev.length&&g.m>=g.ev[0][0]){if(g.ev[0][0]===106)beep(300,.5,'sawtooth',.03,200);runEv(g.ev.shift()[1]);}
+ else if(g.m>300)finish('car');
+}
+const ENDS={
+ out:['追い出された','「お母さん心配してはるから、ね？」笑顔やけど、目が笑ってへん。記録は半分。'],
+ leave:['自分から帰った','「おじゃましましたー！」「またおいで〜」引き際がきれい。'],
+ polite:['遠慮しすぎた','「そう？ほな気ぃつけてな」ほんまは食べたかった。帰り道、よその家のカレーの匂いがしみる。'],
+ car:['おっちゃんが車で送ってくれた','無言の車内。ラジオの野球だけが流れている。それもまた思い出。'],
+ stay:['伝説のお泊まり','寝巻きを借り、朝ごはんまでいただき、友達と一緒に登校した。もはや家族。']};
+function finish(k){
+ const m=k==='stay'?870:G.m*(k==='out'?.5:1)|0;
+ const t=k==='stay'?'この家の次男':m<45?'ええ子':m<90?'普通の友達':m<125?'空気の読めない子':m<200?'夕飯の客':m<285?'座敷わらし':'居座り名人';
+ const rec=m>best;if(rec){best=m;try{localStorage.setItem('madaorun-best',m)}catch(e){}}
+ G.end=k;kazoeru({result:`まだおるん？：${t}（${ENDS[k][0]}）`});G.line=`『まだおるん？』居座り記録 ${dur(m)}「${t}」（${ENDS[k][0]}） https://showa-aruaru.github.io/madaorun/`;ask=null;say();
+ $('res').children[0].textContent=`${dur(m)}　称号「${t}」`;
+ $('res').children[1].textContent=`${ENDS[k][0]}。${ENDS[k][1]}${rec?'　自己新記録！':`　自己最高 ${dur(best)}`}`;
+ $('copy').textContent='結果をコピー';show('end');showBest();
+ tune(k==='out'?[392,330,262,196]:k==='stay'?[523,659,784,1047,784,1047]:[523,494,440,392],160);
+}
+function showBest(){$('best').textContent=best?`自己最高 ${dur(best)}`:''}
+
+/* ---------- ドット絵 ---------- */
+const C=$('cv').getContext('2d');let X=C;
+const r=(c,x,y,w,h)=>{X.fillStyle=c;X.fillRect(Math.round(x),Math.round(y),w,h)};
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+function room(){
+ const m=G?G.m:20,n=Math.min(1,m/85);
+ r('#c99a5e',0,0,288,128);r('#b9874c',0,96,288,32);r('#6b3c22',0,0,288,8);r('#6b3c22',0,94,222,3);
+ for(const x of[0,96,214])r('#7c4828',x,8,6,120);
+ // 窓と夕空
+ r('#5a3020',12,16,78,64);
+ for(let i=0;i<7;i++)r(mix(['#e8683c','#f07f42','#f5964a','#f9ad55','#fcc163','#ffd274','#ffe08a'][i],['#101a3c','#13204a','#172657','#1b2c62','#20336d','#263a77','#2c4180'][i],n),16,20+i*8,70,8);
+ if(n<.9)r('#fff0b0',30,48+n*28,12,12*(1-n)+1); else{for(const[a,b]of[[24,26],[44,34],[70,24],[60,42]])r('#fff',a,b,1,1);r('#ffe9a8',66,28,8,8);r('#172657',64,27,6,6);}
+ r(mix('#8c3c34','#0c1230',n),16,66,70,10);r(mix('#8c3c34','#0c1230',n),20,60,18,8);r(mix('#8c3c34','#0c1230',n),54,58,24,10);
+ r(mix('#5a2424','#080c20',n),48,30,2,46);r(mix('#5a2424','#080c20',n),42,34,14,2);
+ if(n>.4){r('#ffd45a',24,63,4,3);r('#ffd45a',62,62,4,4);r('#ffd45a',70,62,4,4)}
+ r('#5a3020',50,16,3,64);r('#5a3020',12,46,78,2);r('#8c5a34',8,80,86,4);
+ // 柱時計
+ r('#4a2414',140,14,30,48);r('#6b3c22',142,16,26,44);r('#fff3d8',145,18,20,20);r('#4a2414',145,18,2,2);r('#4a2414',163,18,2,2);r('#4a2414',145,36,2,2);r('#4a2414',163,36,2,2);
+ const hand=(a,l,c)=>{for(let i=0;i<l;i++)r(c,155+Math.sin(a)*i-.5,28-Math.cos(a)*i-.5,1,1)};
+ hand((m%60)/60*6.283,9,'#2a1512');hand((5+m/60)/12*6.283,6,'#e8452c');
+ r('#2a1512',148,42,14,14);const p=calm?0:Math.sin(T*3)*3;r('#ffc043',154+p/2,42,1,8);r('#ffc043',152+p,49,5,5);
+ // 日めくりとポスター
+ r('#fff3d8',108,22,20,26);r('#e8452c',108,22,20,6);r('#2a1512',114,32,3,11);r('#2a1512',119,32,5,3);r('#2a1512',119,36,5,3);r('#2a1512',121,39,3,4);
+ // 電灯
+ r('#3a1f1a',194,8,1,14);r('#e9f3e0',182,22,26,5);r('#fff',186,27,18,3);
+ // 台所
+ r('#4a2414',222,30,60,98);r('#f3d58a',226,34,52,94);r('#d8b468',226,96,52,32);r('#8fb0a8',250,74,28,22);r('#5c7f78',250,74,28,3);r('#c8412f',256,64,14,9);r('#2a1512',254,63,18,2);
+ if(!calm)for(let i=0;i<3;i++)r('#fffbe8',261+Math.sin(T*2+i*2)*3,60-((T*9+i*8)%22),3,3);
+ // 畳
+ r('#b9b06a',0,128,288,64);r('#a79d58',0,128,288,2);
+ for(let y=132;y<192;y+=4)r('#aea55f',0,y,288,1);
+ r('#3f5a3a',0,158,288,3);r('#3f5a3a',94,128,3,30);r('#3f5a3a',196,128,3,30);r('#3f5a3a',146,161,3,31);
+ r('#8a7f45',222,128,60,2);
+}
+function mom(){
+ const s=G?G.mom.s:'away';
+ if(s==='away'){ // 台所の後ろ姿
+  const b=calm?0:(T*7|0)%2,x=238;r('#3a221c',x,58,14,14);r('#3a221c',x+3,54,8,5);r('#4f8fa8',x-2,72,18,30);r('#fff',x-2,82,18,3);r('#fff',x+5,85,4,9);r('#f2bd93',x+16,80+b,6,4);r('#6b4a5a',x,102,14,22);
+ }else if(s==='look'){
+  const a=G.aw,x=228;r('#3a221c',x,54,22,20);r('#3a221c',x+6,48,10,8);r('#f7c8a0',x+3,59,16,16);r('#3a221c',x+3,57,16,4);
+  if(a>60){r('#2a1512',x+5,64,5,1);r('#2a1512',x+12,64,5,1);r('#e8452c',x+16,58,3,1);r('#e8452c',x+17,57,1,3);r('#2a1512',x+8,71,6,1);}
+  else{r('#2a1512',x+6,64,2,3);r('#2a1512',x+13,64,2,3);r('#c8412f',x+8,70,6,2);}
+  r('#4f8fa8',x-1,75,24,30);r('#fff',x+3,79,16,26);r('#fff',x-1,86,24,3);r('#f7c8a0',x-2,84,4,8);r('#6b4a5a',x+1,105,20,20);r('#fff',x+3,124,6,3);r('#fff',x+13,124,6,3);
+ }
+ const sw=s==='tell'&&!calm?Math.sin(T*28)*4:s==='tell'?3:s==='look'?-3:0; // のれん
+ for(let i=0;i<4;i++){const x=226+i*13,k=sw*(i%2?1:.6);r('#28406e',x,34,12,9);r('#28406e',x+k/2,43,12,7);r('#28406e',x+k,50,12,6);r('#fff1d6',x+3+k/2,42,6,6);r('#28406e',x+5+k/2,44,2,2);}
+ r('#8c5a34',222,32,60,3);
+ if(s==='tell'){r('#fff1d6',204,40,14,17);r('#e8452c',209,43,4,8);r('#e8452c',209,53,4,2);}
+}
+function tv(){
+ r('#4a2414',22,120,56,20);r('#6b3c22',24,122,52,8);r('#2a1512',26,140,5,5);r('#2a1512',69,140,5,5);
+ r('#8a4f2b',24,84,52,38);r('#a8683a',24,84,52,3);r('#1a1d2a',28,89,34,28);r('#d8d0b8',65,91,8,8);r('#4a2414',68,91,2,5);r('#d8d0b8',65,102,8,8);r('#4a2414',66,114,6,1);
+ r('#c8c8c8',42,72,1,12);r('#c8c8c8',56,70,1,14);
+ r('#3a6fd0',30,91,30,24);r('#4fae4a',30,109,30,6);const q=calm?0:T*14;for(let i=0;i<3;i++)r('#f5c23c',30+((i*13-q)%30+30)%30,99-(i%2)*4,3,3);
+ r('#e8452c',38,104-(calm?0:Math.abs(Math.sin(T*5))*8),4,5);
+ r('#f0ead8',46,143,20,7);r('#c0392b',46,148,20,3);
+}
+function boy(x,y,shirt,pose,hair){
+ const b=pose==='play'&&!calm?(T*8|0)%2:0;
+ r('#8a7f45',x-3,y+37,28,3);
+ if(pose==='help'){ // 立って拭き掃除
+  const k=calm?0:Math.sin(T*14)*4;y-=8;
+  r(hair,x+2,y-1,17,9);r('#f7c8a0',x+6,y+5,13,10);r('#2a1512',x+14,y+8,2,3);r(shirt,x+3,y+15,15,15);r('#f7c8a0',x+15+k,y+20,9,4);r('#fff',x+22+k,y+22,8,5);r('#30466e',x+4,y+30,13,6);r('#f7c8a0',x+5,y+36,4,8);r('#f7c8a0',x+12,y+36,4,8);r('#fff',x+5,y+42,5,3);r('#fff',x+12,y+42,5,3);return;}
+ if(pose==='sit'){r(hair,x+2,y-1,17,9);r('#f7c8a0',x+2,y+5,13,10);r(hair,x+15,y+5,4,6);r('#2a1512',x+5,y+8,2,3);r(shirt,x+3,y+15,14,14);r('#f7c8a0',x+1,y+24,6,4);r('#30466e',x,y+28,20,6);r('#f7c8a0',x+2,y+34,18,4);return;}
+ y+=3+b;r(hair,x,y-1,17,9);r('#f7c8a0',x,y+5,13,10);r(hair,x+13,y+5,4,6);r('#2a1512',x+2,y+8,2,3);r('#c8412f',x+1,y+12,3,2);r(shirt,x+3,y+15,15,14);r('#f7c8a0',x-4,y+20,9,4);r('#f0ead8',x-7,y+19-b,6,5);r('#30466e',x-1,y+28,20,7);r('#f7c8a0',x-4,y+31,7,4);
+}
+function dad(){
+ if(!G||G.dad.s==='none')return;const s=G.dad.s,x=172,k=s==='tell'&&!calm?Math.sin(T*30)*1.5:0;
+ r('#2e2a30',x+4,96,18,7);r('#eab38a',x+4,100,18,15);r('#2a1512',x+6,105,5,4);r('#2a1512',x+14,105,5,4);r('#fff',x+7,106,3,2);r('#fff',x+15,106,3,2);r('#7a6a5a',x+7,112,12,1);
+ r('#f2efe4',x,115,26,24);r('#d9d2bd',x+12,115,2,24);
+ const y=s==='look'?122:99;r('#ddd8c6',x-7+k,y,40,24);r('#b8b2a0',x+12+k,y,2,24);r('#6b675c',x-4+k,y+3,14,3);for(let i=0;i<4;i++){r('#a39e8f',x-4+k,y+9+i*3,14,1);r('#a39e8f',x+16+k,y+4+i*4,14,1)}
+ r('#eab38a',x-8+k,y+12,4,6);r('#eab38a',x+31+k,y+12,4,6);
+ if(s==='tell'){r('#fff1d6',x+8,76,12,16);r('#e8452c',x+12,79,4,7);r('#e8452c',x+12,88,4,2);}
+}
+function table(){
+ r('#8a7f45',158,167,62,4);r('#4a2414',164,152,5,17);r('#4a2414',207,152,5,17);r('#a8683a',156,144,64,6);r('#7c4828',156,150,64,4);
+ if(G&&G.food){r('#fff',162,139,12,5);r('#fffdf0',163,136,10,3);r('#c8412f',180,140,12,4);r('#5a2c16',181,138,10,2);r('#4f8fa8',198,138,16,6);r('#d98a3c',200,135,12,3);if(!calm)r('#fff',167+Math.sin(T*4)*2,130-(T*6%6),2,3);}
+ else{r('#d98a3c',178,140,8,4);r('#fff3d8',194,138,6,6);}
+}
+function scene(){
+ X=C;room();mom();tv();dad();
+ boy(92,126,'#e0b030','play','#5a3418');
+ const p=mode==='title'?'play':mode==='end'?'sit':act;
+ if(p==='help'){table();boy(134,128,'#3f8f6a','help','#1c1614')}else{table();boy(126,134,'#3f8f6a',p,'#1c1614')}
+ const k=G?G.end:0;
+ if(mode==='end'&&k==='stay'){r('#0a1030aa',0,0,288,192);for(const[y,c,h]of[[138,'#4f8fa8','#5a3418'],[164,'#c8412f','#1c1614']]){r('#fff',90,y+4,116,18);r('#d8d0e8',94,y+2,24,14);r(h,98,y,17,14);r('#f7c8a0',104,y+3,13,10);r('#2a1512',108,y+6,1,3);r('#2a1512',113,y+6,1,3);r(c,118,y,90,20);r('#fff',118,y,10,20);for(let i=0;i<4;i++)r('#ffc043',138+i*17,y+5+i%2*7,4,4)}}
+ if(mode==='end'&&k!=='stay')r('#2a151266',0,0,288,192);
+ if(G&&mode==='play'&&act==='play'&&seen()){r('#e8452c',0,0,288,3);r('#e8452c',0,189,288,3);r('#e8452c',0,0,3,192);r('#e8452c',285,0,3,192)}
+}
+function face(f,m){
+ X=$('face').getContext('2d');r(f==='dad'?'#c9d8b8':f==='tel'?'#e8c04c':f==='you'?'#e0a090':'#f7b7a0',0,0,32,32);
+ if(f==='tel'){r('#1c1614',4,8,24,6);r('#1c1614',3,10,6,7);r('#1c1614',23,10,6,7);r('#2e2a30',8,15,16,4);r('#1c1614',5,19,22,9);r('#fff',12,17,8,8);r('#2e2a30',15,20,2,2);r('#e8452c',1,3,2,4);r('#e8452c',29,3,2,4);X=C;return}
+ if(f==='you'){r('#3f8f6a',4,2,24,30);r('#f7c8a0',8,11,16,12);r('#d79a72',15,16,2,3);r('#e8452c',4,16,2,3);r('#e8452c',26,16,2,3);X=C;return}
+ const d=f==='dad',k=d?'#eab38a':'#f7c8a0',h=d?'#2e2a30':'#3a221c';
+ r(d?'#f2efe4':'#4f8fa8',4,27,24,5);if(!d){r('#fff',10,27,12,5);r(h,11,0,10,6)}
+ r(h,5,4,22,d?8:16);r(k,7,9,18,17);if(!d)r(h,7,8,18,4);
+ if(d){for(const x of[8,17]){r('#2a1512',x,13,7,6);r('#fff',x+1,14,5,4);r('#2a1512',x+3,15,2,2)}r('#c39272',9,22,14,3)}
+ else if(m===0){r('#2a1512',10,15,4,1);r('#2a1512',9,16,1,1);r('#2a1512',14,16,1,1);r('#2a1512',18,15,4,1);r('#2a1512',17,16,1,1);r('#2a1512',22,16,1,1);r('#f39a86',8,19,3,2);r('#f39a86',21,19,3,2)}
+ else{r('#2a1512',10,m>1?15:14,4,m>1?1:3);r('#2a1512',18,m>1?15:14,4,m>1?1:3)}
+ if(m===2){r('#2a1512',12,23,8,1);r('#e8452c',22,8,5,1);r('#e8452c',24,6,1,5)}else r('#c8412f',12,22,8,m?1:3);
+ X=C;
+}
+function hud(){
+ const g=G||{m:0,aw:0,fav:20,hun:0};$('clock').textContent=hhmm(g.m);
+ for(const[i,v]of[['ga',g.aw],['gf',g.fav],['gh',g.hun]])$(i).querySelector('b').style.width=v+'%';
+ if(ask)$('tb').firstChild.style.width=ask.t/ask.max*100+'%';
+}
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;T+=dt;step(dt);scene();hud();requestAnimationFrame(loop)}
+
+/* ---------- 操作 ---------- */
+for(const[id,k]of[['bp','p'],['bh','h']]){const b=$(id),off=()=>{held[k]=false;setAct()};
+ b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}held[k]=true;setAct()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=off;b.oncontextmenu=e=>e.preventDefault();}
+const KEY={ArrowLeft:'p',KeyZ:'p',ArrowRight:'h',KeyX:'h'};
+addEventListener('keydown',e=>{ if(e.repeat){if(KEY[e.code])e.preventDefault();return}
+ if(mode==='play'){if(KEY[e.code]){e.preventDefault();held[KEY[e.code]]=true;setAct()}else if(e.code==='KeyG')finish('leave')}
+ else if(mode==='ask'&&/^[123]$/.test(e.key)&&+e.key<=ask.opts.length)answer(e.key-1);
+ else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&(mode==='title'||mode==='end')){e.preventDefault();start()}});
+addEventListener('keyup',e=>{if(KEY[e.code]){held[KEY[e.code]]=false;setAct()}});
+addEventListener('blur',()=>{held={};setAct()});
+$('start').onclick=$('again').onclick=start;$('bg').onclick=()=>finish('leave');
+$('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'音 入':'音 切'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(G.line);$('copy').textContent='コピーしました'}catch(e){$('copy').textContent='コピーできませんでした'}};
+showBest();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
