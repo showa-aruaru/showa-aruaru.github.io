@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>感想ノート｜昭和あるあるゲーム</title>
+<meta name="description" content="昭和あるあるゲームの感想を書くノート。名前もメールアドレスも要りません。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+:root{color-scheme:light;--green:#2f6b4f;--kami:#fffaf0;--dark:#2a1a14;--shu:#c43522;--line:#a9c9d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--green);color:var(--dark);font:18px/1.7 "DotGothic16","Hiragino Sans","Yu Gothic",sans-serif;padding:28px max(4vw,12px) 44px}
+main{max-width:720px;margin:auto;background:var(--kami);border:4px solid var(--dark);border-left:26px solid #1c3f31;padding:26px clamp(16px,4vw,38px) 34px}
+h1{margin:0;font-size:clamp(32px,7vw,44px);line-height:1.15;font-weight:400;border-bottom:4px double var(--shu);padding-bottom:12px}
+p{margin:12px 0}
+fieldset{border:0;margin:24px 0 0;padding:0}legend,.q{display:block;padding:0;margin:0 0 8px;font-size:20px}
+.c{display:flex;flex-wrap:wrap;gap:8px}
+.c label{position:relative;cursor:pointer}.c input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.c span{display:block;min-height:46px;padding:7px 16px;border:3px solid var(--dark);background:#fff}
+.c input:checked+span{background:var(--shu);border-color:#7d1e10;color:#fff}.c input:focus-visible+span{outline:4px solid #2a6f9e;outline-offset:2px}
+.w{margin-top:24px}
+textarea,select{width:100%;font:inherit;color:inherit;border:3px solid var(--dark);background:#fff;padding:0 12px;border-radius:0}
+textarea{line-height:36px;min-height:150px;resize:vertical;background:repeating-linear-gradient(#fff 0 34px,var(--line) 34px 36px) local}
+select{height:48px}textarea:focus-visible,select:focus-visible{outline:4px solid #2a6f9e;outline-offset:2px}
+.go{margin-top:26px;font:inherit;font-size:20px;background:var(--shu);color:#fff;border:0;border-bottom:5px solid #7d1e10;padding:14px 34px;cursor:pointer}
+.go:disabled{opacity:.55;cursor:default}.go:focus-visible{outline:4px solid var(--dark);outline-offset:3px}
+#msg{min-height:1.7em;color:var(--shu)}#done{text-align:center;padding:20px 0}
+.maru{width:150px;height:150px;margin:10px auto;border-radius:50%;border:7px solid var(--shu);outline:4px solid var(--shu);outline-offset:6px;display:grid;place-items:center;color:var(--shu);font-size:21px;line-height:1.4;transform:rotate(-9deg)}
+[hidden]{display:none!important}a{color:#1d5a86}
+</style></head><body><main>
+<div id="write"><h1>感想ノート</h1>
+<p>名前もメールアドレスも要りません。書きたいところだけでどうぞ。読むのは作者だけで、ここには公開されません。</p>
+<form id="f">
+<div class="w"><label class="q" for="game">遊んだゲーム</label><select id="game" name="game"><option>裏地は龍</option></select></div>
+<fieldset><legend>面白さ</legend><div class="c" id="fun"></div></fieldset>
+<fieldset><legend>時間は？</legend><div class="c" id="time"></div></fieldset>
+<div class="w"><label class="q" for="text">感想</label><textarea id="text" name="text" maxlength="1000"></textarea></div>
+<div class="w"><label class="q" for="next">次に遊びたい昭和あるある</label><textarea id="next" name="next" maxlength="500" placeholder="例：黒電話、銭湯、駄菓子屋"></textarea></div>
+<button class="go" id="send">感想を送る</button><p id="msg" role="status"></p></form></div>
+<div id="done" hidden tabindex="-1"><div class="maru">たいへん<br>よく<br>できました</div><p>感想を送りました。ありがとうございます。</p></div>
+<p><a href="../">ゲームの入口へもどる</a></p>
+</main>
+<script src="../kiroku.js"></script>
+<script>
+{const $=i=>document.getElementById(i),mk=(n,a)=>$(n).innerHTML=a.map(v=>`<label><input type="radio" name="${n}" value="${v}"><span>${v}</span></label>`).join('');
+mk('fun',['5 最高','4 面白い','3 ふつう','2 いまひとつ','1 つまらない']);mk('time',['きつい','ちょうどいい','ゆるい']);
+const KEY='kansou-draft',f=$('f'),get=()=>Object.fromEntries(new FormData(f));
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['text','next'])if(d[k])$(k).value=d[k]}catch(e){}
+f.oninput=()=>{try{localStorage.setItem(KEY,JSON.stringify(get()))}catch(e){}};
+f.onsubmit=async e=>{e.preventDefault();const d=get();for(const k in d)d[k]=d[k].trim();
+ if(!d.fun&&!d.time&&!d.text&&!d.next){$('msg').textContent='どれか1つだけでも書いてください。';return}
+ $('send').disabled=true;$('msg').textContent='送っています…';
+ try{await kiroku('kansou',d);try{localStorage.removeItem(KEY)}catch(e){}$('write').hidden=true;$('done').hidden=false;$('done').focus()}
+ catch(e){$('msg').textContent='送れませんでした。通信を確かめて、もう一度押してください。書いた内容は残っています。';$('send').disabled=false}}}
+</script></body></html>

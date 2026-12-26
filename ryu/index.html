@@ -99,7 +99,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0 0
 <dt>見つかったら</dt><dd>変形した服が増えるほど先生は遠くからでも気づく。捕まると説教で20分、隣町の連中に捕まると小銭を失う</dd>
 </dl>
 <div class="btns"><button class="go" id="bClose">閉じる</button><button class="sub" id="bRestart">最初からやり直す</button></div></div></div>
-<div id="end" hidden><div id="card"><h2 id="rk"></h2><p id="rt"></p><dl id="rs"></dl><div class="btns"><button class="go" id="bAgain">もう一度走る</button></div></div></div>
+<div id="end" hidden><div id="card"><h2 id="rk"></h2><p id="rt"></p><dl id="rs"></dl><div class="btns"><button class="go" id="bAgain">もう一度走る</button><a class="sub" href="../kansou/" style="background:#1b1824;color:#f6e9cc;text-decoration:none">感想を書く</a></div></div></div>
 </div>
 
 <style>
@@ -116,6 +116,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0 0
 <div id="pad"><div><button data-k="left">左</button><button data-k="right">右</button><button data-k="down" class="wide">隠れる</button></div>
 <div><button data-k="act">話す</button><button data-k="glare" id="kG" class="off">めくる</button><button data-k="jump" class="wide">跳ぶ</button></div></div>
 </div>
+<script src="../kiroku.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d');
@@ -472,7 +473,7 @@ function drawEnd(dt){
  if(endT>3.4&&!G.ended){G.ended=1;const d=deform();say('大黒先生',G.fin?['……おい。そこの、'+(G.tan==='long'?'長いの。':'短いの。'),'その裏地、丸山の仕事だな。（先生は自分のジャージの裾を、少しだけめくった。虎がいた）','予鈴まで2分だ。裏地は、見えんようにしとけ。']:d?['まだ途中だな、その服は。','……途中のやつは、嫌いじゃない。教室へ行け。']:['おう、小森。よく似合ってるぞ、標準服。','（母ちゃんの言うとおり、三年は着られそうだ。テツは思った。次の土曜こそ、と）'],null,result)}}
 function result(){
  const left=Math.max(0,Math.floor(CLOSE-G.min)),d=deform(),r=G.fin?(G.btn===3&&G.caught<=1?'伝説の一着':G.btn===3||left>=45?'一張羅':'仕立て上がり'):d>1?'仮縫い':d?'下だけ番長':'標準服';
- $('rk').textContent=r;$('rt').textContent=G.fin?{伝説の一着:'裏ボタンまでそろった、非の打ちどころのない仕上がり。',一張羅:'胸を張って校門をくぐれる一着。',仕立て上がり:'間に合った。裏ボタンを集め、早く仕立てれば格が上がる。'}[r]:'19時の閉店に間に合わなかった。出前は遠い行き先ほど駄賃が高い。';
+ kazoeru({result:'裏地は龍：'+r});$('rk').textContent=r;$('rt').textContent=G.fin?{伝説の一着:'裏ボタンまでそろった、非の打ちどころのない仕上がり。',一張羅:'胸を張って校門をくぐれる一着。',仕立て上がり:'間に合った。裏ボタンを集め、早く仕立てれば格が上がる。'}[r]:'19時の閉店に間に合わなかった。出前は遠い行き先ほど駄賃が高い。';
  const rows=[['丈',G.fin?(G.tan==='long'?'長ラン':'極短'):G.tan==='short'?'短ラン（型のみ）':'標準'],['裏ボタン',G.btn+' / 3'],['閉店までの残り',G.fin?left+'分':'なし'],['出前',G.del+'件'],['捕まった回数',G.caught+'回']];
  let best=0;try{best=+localStorage.getItem('uraji-best')||0;if(G.fin&&left>best){best=left;localStorage.setItem('uraji-best',left)}}catch(e){}if(best)rows.push(['最速記録','残り'+best+'分']);
  $('rs').innerHTML=rows.map(a=>`<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join('');$('end').hidden=false;$('bAgain').focus()}
@@ -484,7 +485,7 @@ function book(){
  const g=G||fresh();$('parts').innerHTML=[['ボンタン',g.bon,'洋品店で3,000円','跳ぶを押し続けて滑空'],['短ラン',g.tan!=='std','河川敷の先輩の早駆けに勝つ','足が速くなり、二段跳び'],['龍の裏地',g.dragon,'神社で金の糸を3本集める','めくって相手を固める'],['仕立て上がり',g.fin,'全部そろえて洋品店で5,000円','長ランか極短を選ぶ'],[`裏ボタン ${g.btn}/3`,g.btn===3,'煙突の上、団地のアンテナ、川の真上','集めると仕上がりの格が上がる']].map(a=>`<li class="${a[1]?'':'no'}"><b>${a[0]}</b>${a[2]}<br><em>${a[3]}</em></li>`).join('');
  $('book').hidden=false;paused=true;$('bRestart').hidden=mode==='title';$('bClose').focus({preventScroll:true});$('book').scrollTop=0}
 const closeBook=()=>{$('book').hidden=true;paused=false};
-function start(){G=fresh();mode='play';paused=false;talk=null;for(const i of['title','end','book','talk'])$(i).hidden=true;$('hud').hidden=false;document.activeElement?.blur();
+function start(){kazoeru({play:'裏地は龍'});G=fresh();mode='play';paused=false;talk=null;for(const i of['title','end','book','talk'])$(i).hidden=true;$('hud').hidden=false;document.activeElement?.blur();
  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}hud();
  say('テツ',['「三年間着られるから」と母ちゃんが選んだ標準服は、三人で着られそうだった。','月曜の朝には、龍の裏地の学生服で校門をくぐる。まずは商店街の丸山洋品店だ。'])}
 $('bStart').onclick=$('bAgain').onclick=$('bRestart').onclick=start;$('bHow').onclick=$('bBook').onclick=book;$('bClose').onclick=closeBook;
