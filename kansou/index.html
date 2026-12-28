@@ -29,9 +29,9 @@ select{height:48px}textarea:focus-visible,select:focus-visible{outline:4px solid
 <div id="write"><h1>感想ノート</h1>
 <p>名前もメールアドレスも要りません。書きたいところだけでどうぞ。読むのは作者だけで、ここには公開されません。</p>
 <form id="f">
-<div class="w"><label class="q" for="game">遊んだゲーム</label><select id="game" name="game"><option>裏地は龍</option><option>嗚呼！憧れの短ラン</option><option>まだおるん？</option><option>あと一回だけやん！</option></select></div>
+<div class="w"><label class="q" for="game">遊んだゲーム</label><select id="game" name="game"><option>裏地は龍</option><option>嗚呼！憧れの短ラン</option><option>まだおるん？</option><option>あと一回だけやん！</option><option>スクラップエデン体験版</option></select></div>
 <fieldset><legend>面白さ</legend><div class="c" id="fun"></div></fieldset>
-<fieldset><legend>時間は？</legend><div class="c" id="time"></div></fieldset>
+<fieldset><legend id="tq">時間は？</legend><div class="c" id="time"></div></fieldset>
 <div class="w"><label class="q" for="text">感想</label><textarea id="text" name="text" maxlength="1000"></textarea></div>
 <div class="w"><label class="q" for="next">次に遊びたい昭和あるある</label><textarea id="next" name="next" maxlength="500" placeholder="例：黒電話、銭湯、駄菓子屋"></textarea></div>
 <button class="go" id="send">感想を送る</button><p id="msg" role="status"></p></form></div>
@@ -42,7 +42,8 @@ select{height:48px}textarea:focus-visible,select:focus-visible{outline:4px solid
 <script>
 {const $=i=>document.getElementById(i),mk=(n,a)=>$(n).innerHTML=a.map(v=>`<label><input type="radio" name="${n}" value="${v}"><span>${v}</span></label>`).join('');
 mk('fun',['5 最高','4 面白い','3 ふつう','2 いまひとつ','1 つまらない']);mk('time',['きつい','ちょうどいい','ゆるい']);
-$('game').selectedIndex=Math.max(0,['ryu','tanran','madaorun','izuwari'].indexOf(new URLSearchParams(location.search).get('game')));
+$('game').selectedIndex=Math.max(0,['ryu','tanran','madaorun','izuwari','eden'].indexOf(new URLSearchParams(location.search).get('game')));
+const tq=()=>$('tq').textContent=$('game').value.startsWith('スクラップ')?'難しさは？':'時間は？';tq();$('game').addEventListener('change',tq);
 const KEY='kansou-draft',f=$('f'),get=()=>Object.fromEntries(new FormData(f));
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['text','next'])if(d[k])$(k).value=d[k]}catch(e){}
 f.oninput=()=>{try{localStorage.setItem(KEY,JSON.stringify(get()))}catch(e){}};

@@ -31,8 +31,9 @@ article{max-width:860px;margin:0 auto}article+article{margin-top:52px}
 h2{margin:0 0 4px;font-size:32px;line-height:1.2;font-weight:400}.info p{margin:0}
 .go{background:var(--shu);color:#fff;text-decoration:none;padding:16px 28px;font-size:20px;border-bottom:5px solid #86200f;text-align:center}
 .go:focus-visible{outline:4px solid var(--dark);outline-offset:3px}
+.bk{background:#14110f;color:#e9dfca;padding:44px max(5vw,16px) 48px}.bkin{max-width:860px;margin:auto}.bk p{margin:0}.bk h2{color:#e9b64a}.bkp{display:block;margin:20px 0 0;border:3px solid #6f6552;background:#000}.bkp:hover{border-color:#e07b39}.bkp:focus-visible{outline:5px solid #62b8ab;outline-offset:4px}.bkp img{display:block;width:100%;height:auto}.bki{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;margin-top:18px}.bki h3{margin:0 0 4px;font-size:26px;line-height:1.3;font-weight:400}.bk .bks{margin-top:8px;font-size:15px;color:#b8ac94}
 footer{padding:22px max(5vw,16px) 40px;max-width:calc(860px + 10vw);margin:auto}footer p{margin:0 0 6px}
-@media(max-width:600px){.tv{grid-template-columns:1fr;padding:10px;gap:10px}.dial{flex-direction:row;padding:8px 12px}.dial i{width:46px;height:46px}.dial i+i{width:36px;height:36px}.info{grid-template-columns:1fr}}
+@media(max-width:600px){.tv{grid-template-columns:1fr;padding:10px;gap:10px}.dial{flex-direction:row;padding:8px 12px}.dial i{width:46px;height:46px}.dial i+i{width:36px;height:36px}.info,.bki{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.dial i{transition:none}}
 </style></head><body>
 <header><h1>昭和あるあるゲーム</h1><p>あの頃の「あったあった」を、開くだけで遊べるゲームに。</p></header>
@@ -55,5 +56,8 @@ footer{padding:22px max(5vw,16px) 40px;max-width:calc(860px + 10vw);margin:auto}
 </article>
 <p class="rk"><a class="go" href="banzuke/">番付を見る（点数ランキング）</a></p>
 </main>
+<section class="bk" aria-labelledby="bk"><div class="bkin"><h2 id="bk">別館</h2><p>ここだけは、昭和ではなく遠い未来の話です。じっくり遊ぶゲームの体験版を置いています。</p>
+<a class="bkp" href="eden/" aria-label="スクラップエデン 体験版で遊ぶ"><img src="eden.png" width="1100" height="640" loading="lazy" alt="さびた機械に囲まれた『スクラップエデン』の題字"></a>
+<div class="bki"><div><h3>スクラップエデン　体験版</h3><p>病気の妹を救うため、機械の腕と脚で、雲の上まで続く縦穴を登る。入るたびに地形が変わる、1手ずつ考えて進むゲーム。練習の5階と、本編の20階までを遊べる。</p><p class="bks">途中で閉じても続きから遊べる。最初に約20MBを読みこむので、スマホはWi-Fiがおすすめ。点数の番付はありません。</p></div><a class="go" href="eden/">遊ぶ</a></div></div></section>
 <footer><p>PCでもスマホでも遊べます。ダウンロードも登録も要りません。</p><p>音が出ます。</p><p><a href="kansou/">感想ノートに書く</a>（名前・メール不要）</p><p>遊び終わると、点数が自動で番付にのります（通り名は自動で付きます）。記録するのは遊ばれた回数と結果、番付の点数だけです。名前や端末の情報は集めていません。</p></footer>
 </body></html>
