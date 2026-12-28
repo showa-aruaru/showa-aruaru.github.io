@@ -690,7 +690,7 @@ canvas{image-rendering:pixelated}
 
 <div class="wrap">
   <header>
-    <h1>スクラップエデン<small id="ver">体験版 2026.12.28-5</small><span class="dbgbadge" id="dbgBadge" hidden>DEBUG</span></h1>
+    <h1>スクラップエデン<small id="ver">体験版 2026.12.28-6</small><span class="dbgbadge" id="dbgBadge" hidden>DEBUG</span></h1>
     <div class="sub">軌道エレベーターの縦穴に積もったパーツとゴミの山、ガベージダンジョン。上へ行くほど、貴重なガベージが眠っている。だから誰もが、高く高く登る。妹とふたりで、エデンへ行くために。</div>
   </header>
 
@@ -6828,7 +6828,7 @@ function dexRows(){const D=dex();
   return ACH.map(a=>{const on=!!D.a[a.id],sec=!on&&a.sec&&a.sec();return{k:'a:'+a.id,on,full:true,nm:sec?'？？？':a.n,ach:a,sec}})}
 const kv=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>';
 function dexDetail(r){const p=$('dexD');if(!r){p.innerHTML='';return}
-  if(!r.on){const e=r.e;p.innerHTML='<div class="dxh"><div class="dxp big off">'+(r.pic?'<img alt="" src="'+r.pic+'">':'')+'</div><div><h4>？？？</h4><div class="dxs">'+(dexTab==='foe'?(e.g==='sp'?'まだ出会っていない。':'出る所：'+foeFl(e)):dexTab==='part'?(e.s==='arm'?'腕':'脚')+'　段階'+e.b.t:e.g)+'</div></div></div><p class="dxt dim">'+(dexTab==='foe'?'出会うと、名前と姿が分かる。':dexTab==='part'?'手に入れて、正体が分かると記録される。':'手に入れて、正体が分かると記録される。')+'</p>';return}
+  if(!r.on){const e=r.e;p.innerHTML='<div class="dxh"><div class="dxp big off">'+(r.pic?'<img alt="" src="'+r.pic+'">':'')+'</div><div><h4>？？？</h4><div class="dxs">'+(dexTab==='foe'?(e.g==='sp'||e.g==='eden'?'まだ出会っていない。':(e.g==='boss'?e.v[0].at:Math.min(...e.v.map(f=>f.min)))>Math.max(10,(Math.floor(dex().best/10)+1)*10)?'出る所：もっと上の階':'出る所：'+foeFl(e)):dexTab==='part'?(e.s==='arm'?'腕':'脚')+'　段階'+e.b.t:e.g)+'</div></div></div><p class="dxt dim">'+(dexTab==='foe'?'出会うと、名前と姿が分かる。':dexTab==='part'?'手に入れて、正体が分かると記録される。':'手に入れて、正体が分かると記録される。')+'</p>';return}
   if(dexTab==='foe'){const e=r.e,v=e.v,ab=v[0]&&v[0].ab,bi=BOSSES.findIndex(b=>b.n===e.n);let art='';if(bi>=0&&r.full)try{art=JSON.parse($('bossImgs').textContent)['b'+(bi+1)]||''}catch(x){}
     p.innerHTML=(art?'<img class="dxart" alt="" src="'+art+'">':'')+'<div class="dxh"><div class="dxp big">'+(r.pic?'<img alt="" src="'+r.pic+'">':'')+'</div><div><h4>'+esc(r.nm)+'</h4><div class="dxs">出る所：'+foeFl(e)+'<br>倒した数：'+(r.r.k||0)+'</div></div></div><p class="dxt">'+esc(DEXT[e.n]||'')+'</p>'+
       (r.full?(v.length?'<div class="dxg">'+kv('耐久',rng(v,'hp'))+kv('攻撃',rng(v,'atk'))+kv('防御',rng(v,'def'))+kv('回避',rng(v,'eva'))+kv('経験値',rng(v,'xp'))+'</div>':'')+(ab&&ABTXT[ab]?'<p class="dxt"><span class="dxl">特性</span>'+esc(ABTXT[ab])+'。</p>':'')+'<p class="dxt tip"><span class="dxl">対策</span>'+esc(foeTip(v[0]||{n:e.n,eva:0,def:0}))+'</p>':'<p class="dxt dim">倒すと、強さと対策が分かる。</p>');return}
