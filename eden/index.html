@@ -180,7 +180,7 @@ body.pcl .win #log{-webkit-mask-image:linear-gradient(transparent,#000 9px);mask
 body.wdrag,body.wdrag *{cursor:inherit!important;user-select:none!important}
 </style></head><body>
 <title>スクラップエデン 体験版</title>
-<meta name="description" content="機械の腕と脚で縦穴を登る、1手ずつ考えて進むゲーム。練習5階と本編20階までの体験版。">
+<meta name="description" content="機械の腕と脚で縦穴を登る、1手ずつ考えて進むゲーム。練習と、本編の途中までを遊べる体験版。">
 <meta property="og:title" content="スクラップエデン 体験版">
 <meta property="og:image" content="https://showa-aruaru.github.io/eden.png">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -690,7 +690,7 @@ canvas{image-rendering:pixelated}
 
 <div class="wrap">
   <header>
-    <h1>スクラップエデン<small id="ver">体験版 2026.12.28-3</small><span class="dbgbadge" id="dbgBadge" hidden>DEBUG</span></h1>
+    <h1>スクラップエデン<small id="ver">体験版 2026.12.28-4</small><span class="dbgbadge" id="dbgBadge" hidden>DEBUG</span></h1>
     <div class="sub">軌道エレベーターの縦穴に積もったパーツとゴミの山、ガベージダンジョン。上へ行くほど、貴重なガベージが眠っている。だから誰もが、高く高く登る。妹とふたりで、エデンへ行くために。</div>
   </header>
 
@@ -3679,7 +3679,7 @@ setInterval(()=>{if(town&&map&&!document.hidden&&!reduceMotion&&!over&&!story&&t
 function boot(){fillLegend();loadMem();if(suspendLoad())return;if(!mem.runs){if(mem.practiceAsked){newGame(1);return}mem.practiceAsked=true;saveMem();
   openDialog('どちらから始める？','プラクティスは、あとから町の「記憶のかけら」でも遊べる。',[
     {label:'プラクティス',op:7,tag:'はじめての人におすすめ',sub:'ガベージダンプ・ビナリウ渓谷（全5階）',d:'12歳の主人公が、5歳の妹と手をつないで、谷の奥へ「パグパグ」を取りに行く。動き方と戦い方を、遊びながら覚えられる。',fn:startPractice},
-    {label:'本編',op:53,tag:'物語を最初から',sub:'縦穴（体験版は20階まで）',d:'17歳になった主人公が、妹の病気を治すため、雲の上まで続く縦穴を登る。入るたびに地形が変わる。',fn:()=>{dlg=null;$('dlg').hidden=true;newGame(1)}}],null,{cards:true});return}enterTown([])}
+    {label:'本編',op:53,tag:'物語を最初から',sub:'縦穴（体験版）',d:'17歳になった主人公が、妹の病気を治すため、雲の上まで続く縦穴を登る。入るたびに地形が変わる。',fn:()=>{dlg=null;$('dlg').hidden=true;newGame(1)}}],null,{cards:true});return}enterTown([])}
 
 /* ---------- 描画 ---------- */
 const cv=$('cv'),ctx=cv.getContext('2d');
