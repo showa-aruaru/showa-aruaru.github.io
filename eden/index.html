@@ -690,7 +690,7 @@ canvas{image-rendering:pixelated}
 
 <div class="wrap">
   <header>
-    <h1>スクラップエデン<small id="ver">体験版 2026.12.28-4</small><span class="dbgbadge" id="dbgBadge" hidden>DEBUG</span></h1>
+    <h1>スクラップエデン<small id="ver">体験版 2026.12.28-5</small><span class="dbgbadge" id="dbgBadge" hidden>DEBUG</span></h1>
     <div class="sub">軌道エレベーターの縦穴に積もったパーツとゴミの山、ガベージダンジョン。上へ行くほど、貴重なガベージが眠っている。だから誰もが、高く高く登る。妹とふたりで、エデンへ行くために。</div>
   </header>
 
@@ -6748,7 +6748,7 @@ const RS=()=>player&&player.rs||{};
 const ACH=[
   {id:'kill1',n:'はじめの一撃',d:'敵を1体倒す',p:()=>[dexKills(),1]},{id:'kill100',n:'解体屋',d:'敵を100体倒す',p:()=>[dexKills(),100]},{id:'kill500',n:'縦穴の掃除人',d:'敵を500体倒す',p:()=>[dexKills(),500]},
   {id:'f5',n:'煙の上へ',d:'5Fに着く',p:()=>[dex().best,5]},
-  {id:'trial',n:'体験版、完走',d:'20Fの主を倒して、体験版の最後まで登る',p:()=>[mem.trial||0,1]},{id:'boss1',n:'区画を越えて',d:'区画の主を1体倒す',p:()=>[mem.boss||0,1]},
+  {id:'trial',n:'体験版、完走',d:'体験版の最後まで登る',p:()=>[mem.trial||0,1]},{id:'boss1',n:'区画を越えて',d:'区画の主を1体倒す',p:()=>[mem.boss||0,1]},
   {id:'nouse5',n:'手ぶらの登り手',d:'道具を1つも使わずに、1Fから5Fまで登る',t:()=>depth>=5&&RS().f0===1&&!RS().use},
   {id:'work10',n:'支給品で十分',d:'作業用の腕と脚だけで、1Fから10Fまで登る',t:()=>depth>=10&&RS().f0===1&&!RS().eq},
   {id:'edge',n:'紙一重',d:'ボディ耐久3以下で、敵を倒す'},
